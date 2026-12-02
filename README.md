@@ -1,6 +1,10 @@
 # Storefront with Fake Checkout: a React storefront UI with a responsive product carousel
 
-> Private repository. Nothing is hosted; screenshots and a demo GIF will be added under this title once the capture step lands.
+> Private repository; nothing is hosted. The GIF and screenshots below are the demo.
+
+![Demo: scrolling from the hero to the Featured Products carousel and paging through the products with the arrow buttons](docs/demo.gif)
+
+Static fallback: [home screenshot](docs/screenshots/home.png) · [products screenshot](docs/screenshots/products.png).
 
 ## At a glance
 
@@ -15,7 +19,7 @@
 
 ## Contents
 
-[Why this exists](#why-this-exists) · [Features](#features) · [Architecture](#architecture) · [Key decisions](#key-decisions-why-x-over-y) · [Tech stack](#tech-stack) · [Quality](#quality) · [Built with agents](#built-with-agents) · [Run locally](#run-locally-in-under-5-minutes) · [Trade-offs](#trade-offs-and-what-i-would-do-next) · [Author](#author)
+[Why this exists](#why-this-exists) · [Screenshots](#screenshots) · [Features](#features) · [Architecture](#architecture) · [Key decisions](#key-decisions-why-x-over-y) · [Tech stack](#tech-stack) · [Quality](#quality) · [Built with agents](#built-with-agents) · [Run locally](#run-locally-in-under-5-minutes) · [Trade-offs](#trade-offs-and-what-i-would-do-next) · [Author](#author)
 
 ## Why this exists
 
@@ -28,6 +32,14 @@ A small storefront UI built to practise component structure, responsive behaviou
 - Sale price = list price minus the discount percentage, with the list price struck through and a discount badge (none when the discount is 0).
 - Sticky header with a navigation bar, a mobile menu (`aria-expanded`) and a bar that compacts on scroll.
 - Hero section with headline and two calls to action.
+
+## Screenshots
+
+![Home page: ShopHere header with search and navigation, and the hero section with the headline "Discover the Best Deals on Top Products"](docs/screenshots/home.png)
+
+![Featured Products carousel showing three discounted products with and star ratings](docs/screenshots/products.png)
+
+Regenerate the GIF and screenshots from the production build, with all external requests blocked, using `npm run demo:gif` (needs `npx playwright install chromium` once).
 
 ## Architecture
 
@@ -70,7 +82,7 @@ There is no backend, API or global state: each component owns its local state wi
 
 ## Built with agents
 
-The polish pass of 2026-12-02 ran unattended through an automated workflow on Claude Code: a Sonnet orchestrator and implementation, with a separate code-reviewer agent reviewing every pull request before merge. 3 pull requests so far (tests and CI, types and hygiene, docs); a 4th (demo capture) is planned. On PR 2 the first review failed because the new format check did not pass on the head commit; it was fixed and re-verified locally. The owner made the scope decisions (keep the design, keep npm). Details: [docs/build-log.md](docs/build-log.md).
+The polish pass of 2026-12-02 ran unattended through an automated workflow on Claude Code: a Sonnet orchestrator and implementation, with a separate code-reviewer agent reviewing every pull request before merge. 4 pull requests (tests and CI, types and hygiene, docs, demo capture). On PR 2 the first review failed because the new format check did not pass on the head commit; it was fixed and re-verified locally. The owner made the scope decisions (keep the design, keep npm). Details: [docs/build-log.md](docs/build-log.md).
 
 ## Run locally in under 5 minutes
 

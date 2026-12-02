@@ -38,3 +38,7 @@ Prettier + eslint-config-prettier, `Product` interface with the data hoisted out
 ## polish/docs (2026-12-02)
 
 README rewritten to the factory template (sections that do not apply, such as evals, zero-config Docker demo and walkthrough, are omitted rather than padded), LICENSE, SECURITY.md, dependabot, llms.txt, CLAUDE.md, operating protocol, decisions (ADR-001..004). `live_url` is null in the registry, so `homepage` points to the repository README. PR 3 (feature) skipped: the app has no API, so a search feature would be new behaviour, not an upgrade.
+
+## polish/demo-gif (2026-12-02)
+
+`npm run demo:gif` (`scripts/demo-gif.mjs`): builds, serves the production build, drives it with Playwright with external requests aborted, encodes frames with pinned `gifenc` and `pngjs`. Output: `docs/demo.gif` (10 frames, 7 s, 441 KB) and two 960x540 screenshots. The feature PR was skipped, so the UI is final.
