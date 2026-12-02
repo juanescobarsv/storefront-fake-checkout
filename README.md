@@ -1,54 +1,111 @@
-# React + TypeScript + Vite
+# Storefront with Fake Checkout: a React storefront UI with a responsive product carousel
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> Private repository. Nothing is hosted; screenshots and a demo GIF will be added under this title once the capture step lands.
 
-Currently, two official plugins are available:
+## At a glance
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **What it is:** a single-page e-commerce storefront front end (ShopHere): sticky header with navigation and search field, a hero section and a "Featured Products" carousel.
+- **Problem it solves:** a practice storefront to explore responsive layout, carousel state and test coverage for a shop UI. The simulated checkout the name refers to is not built yet (see trade-offs).
+- **Key capabilities:** responsive carousel (1, 2, 3 or 4 products per page by viewport width) with arrows, wrap-around and pagination dots; sale price computed from list price and discount; mobile navigation menu; header that compacts on scroll; labelled controls for assistive technology.
+- **Tech stack:** React 19, TypeScript (strict), Vite, Tailwind CSS 4, react-icons, Vitest, Testing Library, Playwright, ESLint, Prettier, npm.
+- **Results (measured 2026-12-02, local run; reproduce with `npm run test:coverage` and `npm run e2e`):** 21 unit tests passing; 100% statement, branch, function and line coverage of `src`; 2 Playwright e2e tests passing against the production build; lint, typecheck and format check clean.
+- **Status and version:** 0.0.0 (unreleased), 2026-12-02.
+- **Data:** synthetic. Eight hard-coded products with placeholder names; hero text is lorem ipsum.
+- **Where to look:** [Decisions](docs/decisions.md) · [Build log](docs/build-log.md)
 
-## Expanding the ESLint configuration
+## Contents
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+[Why this exists](#why-this-exists) · [Features](#features) · [Architecture](#architecture) · [Key decisions](#key-decisions-why-x-over-y) · [Tech stack](#tech-stack) · [Quality](#quality) · [Built with agents](#built-with-agents) · [Run locally](#run-locally-in-under-5-minutes) · [Trade-offs](#trade-offs-and-what-i-would-do-next) · [Author](#author)
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-});
+## Why this exists
+
+A small storefront UI built to practise component structure, responsive behaviour and Tailwind CSS 4. It later gained a test suite and accessibility fixes so the code can be changed safely.
+
+## Features
+
+- Responsive featured-products carousel: page size follows the viewport (under 640 px: 1, under 768: 2, under 1024: 3, otherwise 4).
+- Previous and next arrows that wrap around, plus pagination dots with accessible names and `aria-current`.
+- Sale price = list price minus the discount percentage, with the list price struck through and a discount badge (none when the discount is 0).
+- Sticky header with a navigation bar, a mobile menu (`aria-expanded`) and a bar that compacts on scroll.
+- Hero section with headline and two calls to action.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  main[main.tsx] --> App
+  App --> Header
+  App --> Hero
+  App --> Products
+  Products -->|hard-coded list| Data[Product array]
+  Products -->|window resize| Pager[page size and slide state]
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+There is no backend, API or global state: each component owns its local state with `useState`. Decisions are in [docs/decisions.md](docs/decisions.md).
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+## Key decisions: why X over Y
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    "react-x": reactX,
-    "react-dom": reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs["recommended-typescript"].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-});
+- **Keep the original design over adopting a shared design system:** the look follows an external design brief ([ADR-001](docs/decisions.md)).
+- **Keep npm over switching to pnpm:** the repo already had a lockfile and nothing needed pnpm ([ADR-002](docs/decisions.md)).
+- **Vitest 3 over Vitest 4:** jest-dom 8 needs Vitest 5 and npm's resolver crashed on the Vitest 4 combination ([ADR-003](docs/decisions.md)).
+- **Network-free e2e over live-service tests:** the Playwright spec aborts every non-local request ([ADR-004](docs/decisions.md)).
+
+## Tech stack
+
+- **UI:** React 19.1, Tailwind CSS 4.1 (via `@tailwindcss/vite`), react-icons 5.5
+- **Language and build:** TypeScript 5.8 (strict), Vite 6.3
+- **Testing:** Vitest 3 with v8 coverage, Testing Library, Playwright 1.65
+- **Quality:** ESLint 9, Prettier 3
+- **Package manager:** npm (versions from `package-lock.json`)
+
+## Quality
+
+| Metric                | Value (from real runs, 2026-12-02)                                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit tests / coverage | 21 passing; 100% statements, branches, functions, lines (`npm run test:coverage`, 80% floor enforced)                                       |
+| e2e                   | 2 Playwright tests on the production build, all external requests aborted (`npm run e2e`)                                                   |
+| Lint / format / types | `npm run lint`, `npm run format:check`, `npx tsc -b` all clean                                                                              |
+| Lighthouse            | not measured                                                                                                                                |
+| CI                    | `.github/workflows/ci.yml` exists but has never run: GitHub Actions does not start jobs on this account (billing). Local runs are the gate. |
+
+## Built with agents
+
+The polish pass of 2026-12-02 ran unattended through an automated workflow on Claude Code: a Sonnet orchestrator and implementation, with a separate code-reviewer agent reviewing every pull request before merge. 3 pull requests so far (tests and CI, types and hygiene, docs); a 4th (demo capture) is planned. On PR 2 the first review failed because the new format check did not pass on the head commit; it was fixed and re-verified locally. The owner made the scope decisions (keep the design, keep npm). Details: [docs/build-log.md](docs/build-log.md).
+
+## Run locally in under 5 minutes
+
+Requires Node 22 and npm. The repository is private, so cloning needs access to it.
+
+```bash
+git clone https://github.com/juanescobarsv/storefront-fake-checkout.git
+cd storefront-fake-checkout
+npm ci
+npm run dev
 ```
+
+Open the URL Vite prints (default http://localhost:5173). Checks:
+
+```bash
+npm run lint && npx tsc -b && npm run test:coverage && npm run build
+npx playwright install chromium   # first time only
+npm run e2e
+```
+
+## Trade-offs and what I would do next
+
+- The "fake checkout" is not implemented: no cart state, checkout flow or API. The cart, wishlist, user and add-to-cart buttons and the search box are static.
+- Known visual typos in Tailwind classes (`justify between`, `max-x-7xl`, `flex-items-center`) and dead hero links (`/products`, `/offers`) were left to keep the look unchanged.
+- Product cards are not keyboard-actionable elements; there is nothing to activate yet.
+- Next: cart state with a simulated checkout, product search that filters the list, generated product data from a typed fixture or API, a Lighthouse run.
+- Dev-tool advisories reported by `npm audit` are in the ESLint toolchain and were not upgraded this run.
+
+## Author
+
+**Juan Escobar**
+
+- GitHub: https://github.com/juanescobarSV
+- LinkedIn: https://www.linkedin.com/in/juanescobarsv/
+- Other projects (private repositories):
+  - PR Review Copilot (pull request review tool): https://github.com/juanescobarsv/pr-review-copilot
+  - Churn Radar (customer churn analytics): https://github.com/juanescobarsv/churn-radar
+  - TeamBoard (team work-management SaaS): https://github.com/juanescobarsv/teamboard-saas

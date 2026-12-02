@@ -28,8 +28,13 @@ Known defects found (not fixed in the tests PR): `"sroll"` typo means the header
 | Branch               | PR      | State       |
 | -------------------- | ------- | ----------- |
 | polish/tests-ci      | #1      | merged      |
-| polish/types-hygiene | pending | in progress |
+| polish/types-hygiene | #2      | merged      |
+| polish/docs          | pending | in progress |
 
 ## polish/types-hygiene (2026-12-02)
 
 Prettier + eslint-config-prettier, `Product` interface with the data hoisted out of the component, removed commented-out imports, fixed the `"sroll"` listener typo (the header now compacts on scroll as intended), accessible names for the search field, cart, wishlist and add-to-cart buttons and pagination dots (`aria-current`), `aria-expanded` on the menu toggle. The app has no GraphQL or network layer, so there are no operations to type. Left alone on purpose (visual): the Tailwind typos `justify between`, `max-x-7xl`, `flex-items-center`, `*:rounded-full`, and the dead hero links `/products` and `/offers`.
+
+## polish/docs (2026-12-02)
+
+README rewritten to the factory template (sections that do not apply, such as evals, zero-config Docker demo and walkthrough, are omitted rather than padded), LICENSE, SECURITY.md, dependabot, llms.txt, CLAUDE.md, operating protocol, decisions (ADR-001..004). `live_url` is null in the registry, so `homepage` points to the repository README. PR 3 (feature) skipped: the app has no API, so a search feature would be new behaviour, not an upgrade.
