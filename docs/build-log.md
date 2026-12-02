@@ -42,3 +42,7 @@ README rewritten to the factory template (sections that do not apply, such as ev
 ## polish/demo-gif (2026-12-02)
 
 `npm run demo:gif` (`scripts/demo-gif.mjs`): builds, serves the production build, drives it with Playwright with external requests aborted, encodes frames with pinned `gifenc` and `pngjs`. Output: `docs/demo.gif` (10 frames, 7 s, 441 KB) and two 960x540 screenshots. The feature PR was skipped, so the UI is final.
+
+## chore/docker-compose (2026-12-02)
+
+`docker-compose.yml` and a multi-stage `Dockerfile` (node build, nginx serves `dist`), bound to 127.0.0.1:8080, no secrets. `.claude/` added to `.gitignore`. Verified with `docker compose up -d --build` and a curl (200).

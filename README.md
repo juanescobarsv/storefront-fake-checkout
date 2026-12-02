@@ -95,7 +95,17 @@ npm ci
 npm run dev
 ```
 
-Open the URL Vite prints (default http://localhost:5173). Checks:
+Open the URL Vite prints (default http://localhost:5173).
+
+To serve the production build in nginx instead (needs Docker, no secrets):
+
+```bash
+docker compose up --build
+```
+
+Then open http://localhost:8080. Stop with `docker compose down`.
+
+Checks:
 
 ```bash
 npm run lint && npx tsc -b && npm run test:coverage && npm run build
