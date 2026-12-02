@@ -7,6 +7,8 @@ describe("App", () => {
     render(<App />);
     expect(screen.getByRole("banner")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "Featured Products" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Featured Products" }),
+    ).toBeInTheDocument();
   });
 });

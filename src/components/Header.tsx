@@ -15,7 +15,7 @@ const Header = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
     };
-    window.addEventListener("sroll", handleScroll);
+    window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -47,6 +47,7 @@ const Header = () => {
                 className="md:hidden text-gray-700 hover:text-indigo-600"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 aria-label="Toggle mobile menu"
+                aria-expanded={isMobileMenuOpen}
               >
                 <FiMenu size={24} />
               </button>
@@ -55,6 +56,7 @@ const Header = () => {
               <div className="relative w-full">
                 <input
                   type="text"
+                  aria-label="Search products"
                   placeholder="Search..."
                   className="w-full px-3 py-2 text-xs border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-amber-950"
                 />
@@ -78,7 +80,7 @@ const Header = () => {
               </button>
               <button
                 className="relative p-2 text-gray-700 hover:text-red-600"
-                aria-label="Wishlist"
+                aria-label="Cart"
               >
                 <FiShoppingCart size={20} />
                 <span className="opacity-85 absolute -top-1 -right-1 bg-red-500 text-white text-xs *:rounded-full h-5 w-5 flex items-center justify-center">

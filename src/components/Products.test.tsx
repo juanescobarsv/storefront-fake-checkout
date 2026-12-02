@@ -16,21 +16,24 @@ afterEach(() => {
   window.innerWidth = originalWidth;
 });
 
-const dots = (container: HTMLElement) => container.querySelectorAll("button.w-3");
+const dots = () =>
+  screen.queryAllByRole("button", { name: /^go to page \d+$/i });
 const cards = () => screen.getAllByRole("heading", { level: 3 });
 
 describe("Products", () => {
   it("shows four products per page on a wide screen", () => {
     setWidth(1280);
-    const { container } = render(<Products />);
+    render(<Products />);
     expect(cards()).toHaveLength(4);
-    expect(dots(container)).toHaveLength(2);
+    expect(dots()).toHaveLength(2);
   });
 
   it("applies the discount to the sale price and strikes the list price", () => {
     setWidth(1280);
     render(<Products />);
-    expect(screen.getByText("$79.99", { selector: ".text-red-600" })).toBeInTheDocument();
+    expect(
+      screen.getByText("$79.99", { selector: ".text-red-600" }),
+    ).toBeInTheDocument();
     expect(screen.getByText("$99.99")).toHaveClass("line-through");
     expect(screen.getByText("-20%")).toBeInTheDocument();
   });
@@ -39,7 +42,9 @@ describe("Products", () => {
     setWidth(1280);
     render(<Products />);
     expect(screen.getByText("$49.99")).toBeInTheDocument();
-    expect(screen.queryByText("$49.99", { selector: ".line-through" })).toBeNull();
+    expect(
+      screen.queryByText("$49.99", { selector: ".line-through" }),
+    ).toBeNull();
     expect(screen.getAllByText(/^-\d+%$/)).toHaveLength(3);
   });
 
@@ -73,8 +78,8 @@ describe("Products", () => {
   it("jumps to a page with the pagination dots", async () => {
     setWidth(1280);
     const user = userEvent.setup();
-    const { container } = render(<Products />);
-    await user.click(dots(container)[1]);
+    render(<Products />);
+    await user.click(dots()[1]);
     expect(screen.getByText("$97.49")).toBeInTheDocument();
   });
 
@@ -83,19 +88,38 @@ describe("Products", () => {
     [700, 2, 4],
     [900, 3, 3],
     [1100, 4, 2],
-  ])("at %ipx wide it shows %i per page over %i pages", (width, perPage, pages) => {
-    setWidth(width);
-    const { container } = render(<Products />);
-    expect(cards()).toHaveLength(perPage);
-    expect(dots(container)).toHaveLength(pages);
+  ])(
+    "at %ipx wide it shows %i per page over %i pages",
+    (width, perPage, pages) => {
+      setWidth(width);
+      render(<Products />);
+      expect(cards()).toHaveLength(perPage);
+      expect(dots()).toHaveLength(pages);
+    },
+  );
+
+  it("labels the icon buttons and marks the current page", async () => {
+    setWidth(1280);
+    const user = userEvent.setup();
+    render(<Products />);
+    expect(screen.getAllByRole("button", { name: "Add to cart" })).toHaveLength(
+      4,
+    );
+    expect(
+      screen.getAllByRole("button", { name: "Add to wishlist" }),
+    ).toHaveLength(4);
+    expect(dots()[0]).toHaveAttribute("aria-current", "true");
+    expect(dots()[1]).not.toHaveAttribute("aria-current");
+    await user.click(dots()[1]);
+    expect(dots()[1]).toHaveAttribute("aria-current", "true");
   });
 
   it("keeps the product section anchor", () => {
     const { container } = render(<Products />);
     const section = container.querySelector("section#products");
     expect(section).not.toBeNull();
-    expect(within(section as HTMLElement).getByRole("heading", { level: 2 })).toHaveTextContent(
-      "Featured Products",
-    );
+    expect(
+      within(section as HTMLElement).getByRole("heading", { level: 2 }),
+    ).toHaveTextContent("Featured Products");
   });
 });

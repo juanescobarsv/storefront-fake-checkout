@@ -13,9 +13,13 @@ test("browsing the featured products carousel", async ({ page }) => {
   await page.goto("/");
 
   await expect(
-    page.getByRole("heading", { name: "Discover the Best Deals on Top Products" }),
+    page.getByRole("heading", {
+      name: "Discover the Best Deals on Top Products",
+    }),
   ).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Product", exact: true })).toHaveCount(4);
+  await expect(
+    page.getByRole("heading", { name: "Product", exact: true }),
+  ).toHaveCount(4);
   await expect(page.getByText("$169.99", { exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: "Next slide" }).click();

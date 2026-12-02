@@ -8,15 +8,6 @@ import product6 from "../assets/products/6.webp";
 import product7 from "../assets/products/7.webp";
 import product8 from "../assets/products/8.webp";
 
-// import product1 from "../assets/products/bags/1.jpg";
-// import product2 from "../assets/products/bags/2.jpg";
-// import product3 from "../assets/products/bags/3.jpg";
-// import product4 from "../assets/products/bags/4.jpg";
-// import product5 from "../assets/products/bags/5.jpg";
-// import product6 from "../assets/products/bags/6.jpg";
-// import product7 from "../assets/products/bags/7.jpg";
-// import product8 from "../assets/products/bags/8.jpg";
-
 import {
   FiChevronLeft,
   FiChevronRight,
@@ -25,75 +16,85 @@ import {
   FiStar,
 } from "react-icons/fi";
 
+interface Product {
+  id: number;
+  name: string;
+  price: number;
+  rating: number;
+  image: string;
+  discount: number;
+}
+
+const products: Product[] = [
+  {
+    id: 1,
+    name: "Product",
+    price: 99.99,
+    rating: 4.2,
+    image: product1,
+    discount: 20,
+  },
+  {
+    id: 2,
+    name: "Product",
+    price: 199.99,
+    rating: 4.5,
+    image: product2,
+    discount: 15,
+  },
+  {
+    id: 3,
+    name: "Product",
+    price: 79.99,
+    rating: 4.7,
+    image: product3,
+    discount: 10,
+  },
+  {
+    id: 4,
+    name: "Product",
+    price: 49.99,
+    rating: 4.6,
+    image: product4,
+    discount: 0,
+  },
+  {
+    id: 5,
+    name: "Product",
+    price: 129.99,
+    rating: 4.5,
+    image: product5,
+    discount: 25,
+  },
+  {
+    id: 6,
+    name: "Product",
+    price: 59.99,
+    rating: 4.8,
+    image: product6,
+    discount: 5,
+  },
+  {
+    id: 7,
+    name: "Product",
+    price: 69.99,
+    rating: 4.1,
+    image: product7,
+    discount: 5,
+  },
+  {
+    id: 8,
+    name: "Product",
+    price: 59.99,
+    rating: 4.3,
+    image: product8,
+    discount: 5,
+  },
+];
+
 const Products = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [productsPerPage, setProductsPerPage] = useState(4);
-  const products = [
-    {
-      id: 1,
-      name: "Product",
-      price: 99.99,
-      rating: 4.2,
-      image: product1,
-      discount: 20,
-    },
-    {
-      id: 2,
-      name: "Product",
-      price: 199.99,
-      rating: 4.5,
-      image: product2,
-      discount: 15,
-    },
-    {
-      id: 3,
-      name: "Product",
-      price: 79.99,
-      rating: 4.7,
-      image: product3,
-      discount: 10,
-    },
-    {
-      id: 4,
-      name: "Product",
-      price: 49.99,
-      rating: 4.6,
-      image: product4,
-      discount: 0,
-    },
-    {
-      id: 5,
-      name: "Product",
-      price: 129.99,
-      rating: 4.5,
-      image: product5,
-      discount: 25,
-    },
-    {
-      id: 6,
-      name: "Product",
-      price: 59.99,
-      rating: 4.8,
-      image: product6,
-      discount: 5,
-    },
-    {
-      id: 7,
-      name: "Product",
-      price: 69.99,
-      rating: 4.1,
-      image: product7,
-      discount: 5,
-    },
-    {
-      id: 8,
-      name: "Product",
-      price: 59.99,
-      rating: 4.3,
-      image: product8,
-      discount: 5,
-    },
-  ];
 
   useEffect(() => {
     const handleResize = () => {
@@ -122,7 +123,7 @@ const Products = () => {
 
   const visibleProducts = products.slice(
     currentSlide * productsPerPage,
-    (currentSlide + 1) * productsPerPage
+    (currentSlide + 1) * productsPerPage,
   );
 
   return (
@@ -169,7 +170,10 @@ const Products = () => {
                       -{product.discount}%
                     </span>
                   )}
-                  <button className="absolute top-3 left-3 p-2 bg-white rounded-full shadow-md hover:bg-red-100 text-gray-700">
+                  <button
+                    aria-label="Add to wishlist"
+                    className="absolute top-3 left-3 p-2 bg-white rounded-full shadow-md hover:bg-red-100 text-gray-700"
+                  >
                     <FiHeart size={18} />
                   </button>
                 </div>
@@ -199,7 +203,7 @@ const Products = () => {
                       <span className="text-lg font-bold text-red-600">
                         $
                         {(product.price * (1 - product.discount / 100)).toFixed(
-                          2
+                          2,
                         )}
                       </span>
                       {product.discount > 0 && (
@@ -209,7 +213,10 @@ const Products = () => {
                       )}
                     </div>
 
-                    <button className="p-2 bg-red-900 rounded-full text-white hover:bg-red-700 transition-colors">
+                    <button
+                      aria-label="Add to cart"
+                      className="p-2 bg-red-900 rounded-full text-white hover:bg-red-700 transition-colors"
+                    >
                       <FiShoppingCart size={18} />
                     </button>
                   </div>
@@ -223,6 +230,9 @@ const Products = () => {
           {[...Array(totalSlides)].map((_, index) => (
             <button
               key={index}
+              type="button"
+              aria-label={`Go to page ${index + 1}`}
+              aria-current={currentSlide === index ? "true" : undefined}
               onClick={() => setCurrentSlide(index)}
               className={`w-3 h-3 rounded-full ${
                 currentSlide === index ? "bg-red-950" : "bg-gray-400"
