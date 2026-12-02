@@ -15,3 +15,7 @@ Status: accepted (2026-12-02). `@testing-library/jest-dom` 8 needs Vitest 5, and
 ## ADR-004: network-free tests
 
 Status: accepted (2026-12-02). The e2e spec aborts every request that is not to the local preview server, so a run can never depend on the Internet.
+
+## ADR-005: local gate while Actions is unavailable
+
+Status: accepted (2026-12-02). The Actions quota for private repos was used up, so CI could not run. v1.0.0 and the Dependabot merges were gated by the same checks run locally on the PR head: format, lint, tsc, unit tests with coverage, build, e2e and `docker compose config`, plus a separate reviewer. Revisit when Actions is available.

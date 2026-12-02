@@ -46,3 +46,7 @@ README rewritten to the factory template (sections that do not apply, such as ev
 ## chore/docker-compose (2026-12-02)
 
 `docker-compose.yml` and a multi-stage `Dockerfile` (node build, nginx serves `dist`), bound to 127.0.0.1:8080, no secrets. `.claude/` added to `.gitignore`. Verified with `docker compose up -d --build` and a curl (200).
+
+## release/v1.0.0 (2026-12-02)
+
+Merged #11 (docker-compose) and Dependabot #4, #6, #8, #10 after local gates; closed #7 (ESLint 10 fails lint) and #9 (jest-dom 8 vs Vitest 3). README release note added; gated locally, see ADR-005.

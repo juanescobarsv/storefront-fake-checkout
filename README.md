@@ -121,6 +121,10 @@ npm run e2e
 - Next: cart state with a simulated checkout, product search that filters the list, generated product data from a typed fixture or API, a Lighthouse run.
 - Dev-tool advisories reported by `npm audit` are in the ESLint toolchain and were not upgraded this run.
 
+## Release
+
+v1.0.0. CI: GitHub Actions was unavailable at release time; release gated by local checks on 2026-12-02.
+
 ## Author
 
 **Juan Escobar**
