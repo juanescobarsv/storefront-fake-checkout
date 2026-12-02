@@ -1,6 +1,6 @@
 # Storefront with Fake Checkout: a React storefront UI with a responsive product carousel
 
-> Private repository; nothing is hosted. The GIF and screenshots below are the demo.
+> Live demo: https://storefront-fake-checkout.vercel.app (fake checkout, no real payments). The GIF and screenshots below show the same flow.
 
 ![Demo: scrolling from the hero to the Featured Products carousel and paging through the products with the arrow buttons](docs/demo.gif)
 
@@ -86,7 +86,7 @@ The polish pass of 2026-12-02 ran unattended through an automated workflow on Cl
 
 ## Run locally in under 5 minutes
 
-Requires Node 22 and npm. The repository is private, so cloning needs access to it.
+Requires Node 22 and npm.
 
 ```bash
 git clone https://github.com/juanescobarsv/storefront-fake-checkout.git
