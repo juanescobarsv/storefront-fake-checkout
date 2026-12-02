@@ -1,4 +1,3 @@
-import React from "react";
 import hero from "../assets/products/hero1.png";
 
 const Hero = () => {
