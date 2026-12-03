@@ -131,7 +131,7 @@ v1.0.0. CI: GitHub Actions was unavailable at release time; release gated by loc
 
 - GitHub: https://github.com/juanescobarSV
 - LinkedIn: https://www.linkedin.com/in/juanescobarsv/
-- Other projects (private repositories):
+- Other projects:
   - PR Review Copilot (pull request review tool): https://github.com/juanescobarsv/pr-review-copilot
   - Churn Radar (customer churn analytics): https://github.com/juanescobarsv/churn-radar
   - TeamBoard (team work-management SaaS): https://github.com/juanescobarsv/teamboard-saas
