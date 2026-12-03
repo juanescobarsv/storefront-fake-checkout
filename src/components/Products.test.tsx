@@ -122,4 +122,16 @@ describe("Products", () => {
       within(section as HTMLElement).getByRole("heading", { level: 2 }),
     ).toHaveTextContent("Featured Products");
   });
+
+  it("lazy-loads every product image and reserves its size", () => {
+    setWidth(1280);
+    render(<Products />);
+    const images = screen.getAllByRole("img");
+    expect(images.length).toBeGreaterThan(0);
+    for (const img of images) {
+      expect(img).toHaveAttribute("loading", "lazy");
+      expect(img).toHaveAttribute("width");
+      expect(img).toHaveAttribute("height");
+    }
+  });
 });

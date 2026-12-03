@@ -17,4 +17,13 @@ describe("Hero", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("img")).toBeInTheDocument();
   });
+
+  it("loads the hero image eagerly with high priority and explicit dimensions", () => {
+    render(<Hero />);
+    const img = screen.getByRole("img");
+    expect(img).not.toHaveAttribute("loading", "lazy");
+    expect(img).toHaveAttribute("fetchpriority", "high");
+    expect(img).toHaveAttribute("width");
+    expect(img).toHaveAttribute("height");
+  });
 });

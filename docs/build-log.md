@@ -50,3 +50,10 @@ README rewritten to the factory template (sections that do not apply, such as ev
 ## release/v1.0.0 (2026-12-02)
 
 Merged #11 (docker-compose) and Dependabot #4, #6, #8, #10 after local gates; closed #7 (ESLint 10 fails lint) and #9 (jest-dom 8 vs Vitest 3). README release note added; gated locally, see ADR-005.
+
+## PR: images to WebP (2026-12-02)
+
+- The nine images the app uses were resized to their display size and re-encoded as WebP (each under 65 kB); `dist` went from about 2.9 MB to about 0.5 MB. README and docs media are untouched.
+- The hero image has explicit width and height and `fetchpriority="high"`; product images are lazy with explicit width and height. Tests pin these attributes.
+- Lighthouse mobile on the production build (local static server, 3 runs): performance 78 to about 95, LCP 5.7 s to about 2.4 to 2.9 s; accessibility 90, best practices 96 and SEO 91 unchanged (the accessibility PR handles the first). Note: on mobile the LCP element is the hero paragraph, not the image, so the priority hint helps desktop mostly; the gain comes from the lighter files.
+- Gates, local only (GitHub Actions is billing-blocked): lint, typecheck, unit tests, build, e2e.

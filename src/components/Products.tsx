@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import product1 from "../assets/products/1.png";
-import product2 from "../assets/products/2.png";
-import product3 from "../assets/products/3.png";
-import product4 from "../assets/products/4.png";
-import product5 from "../assets/products/5.png";
+import product1 from "../assets/products/1.webp";
+import product2 from "../assets/products/2.webp";
+import product3 from "../assets/products/3.webp";
+import product4 from "../assets/products/4.webp";
+import product5 from "../assets/products/5.webp";
 import product6 from "../assets/products/6.webp";
 import product7 from "../assets/products/7.webp";
 import product8 from "../assets/products/8.webp";
@@ -163,6 +163,10 @@ const Products = () => {
                   <img
                     src={product.image}
                     alt={product.name}
+                    width={600}
+                    height={256}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-64 object-cover"
                   />
                   {product.discount > 0 && (

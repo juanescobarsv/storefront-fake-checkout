@@ -1,4 +1,4 @@
-import hero from "../assets/products/hero1.png";
+import hero from "../assets/products/hero1.webp";
 
 const Hero = () => {
   return (
@@ -35,6 +35,10 @@ const Hero = () => {
           <img
             src={hero}
             alt="Hero Image"
+            width={896}
+            height={400}
+            fetchPriority="high"
+            decoding="async"
             className="w-3/4 lg:w-full max-w-md mx-auto rounded-xl shadow-lg"
           />
         </div>
