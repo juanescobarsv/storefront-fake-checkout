@@ -7,7 +7,12 @@ import {
   FiUser,
 } from "react-icons/fi";
 
-const Header = () => {
+interface HeaderProps {
+  cartCount?: number;
+  wishlistCount?: number;
+}
+
+const Header = ({ cartCount = 0, wishlistCount = 0 }: HeaderProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -22,10 +27,8 @@ const Header = () => {
   const navItems = [
     { id: 1, name: "Home", link: "#home" },
     { id: 2, name: "Products", link: "#products" },
-    { id: 3, name: "Categories", link: "#categories" },
-    { id: 4, name: "Offers", link: "#offers" },
-    { id: 5, name: "About", link: "#about" },
-    { id: 6, name: "Contact", link: "#contact" },
+    { id: 3, name: "About", link: "#about" },
+    { id: 4, name: "Contact", link: "#contact" },
   ];
 
   return (
@@ -71,20 +74,20 @@ const Header = () => {
             <div className="flex-items-center justify-end space-x-4 w-full md:w-auto">
               <button
                 className="relative p-2 text-gray-700 hover:text-red-600"
-                aria-label="Wishlist, 3 items"
+                aria-label={`Wishlist, ${wishlistCount} items`}
               >
                 <FiHeart size={20} />
                 <span className="opacity-85 absolute -top-1 -right-1 bg-red-700 text-white text-xs *:rounded-full h-5 w-5 flex items-center justify-center">
-                  3
+                  {wishlistCount}
                 </span>
               </button>
               <button
                 className="relative p-2 text-gray-700 hover:text-red-600"
-                aria-label="Cart, 5 items"
+                aria-label={`Cart, ${cartCount} items`}
               >
                 <FiShoppingCart size={20} />
                 <span className="opacity-85 absolute -top-1 -right-1 bg-red-700 text-white text-xs *:rounded-full h-5 w-5 flex items-center justify-center">
-                  5
+                  {cartCount}
                 </span>
               </button>
               <button

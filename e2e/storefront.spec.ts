@@ -17,9 +17,16 @@ test("browsing the featured products carousel", async ({ page }) => {
       name: "Discover the Best Deals on Top Products",
     }),
   ).toBeVisible();
-  await expect(
-    page.getByRole("heading", { name: "Product", exact: true }),
-  ).toHaveCount(4);
+  for (const name of [
+    "Smartphone",
+    "Laptop",
+    "Mirrorless Camera",
+    "Denim Jacket",
+  ]) {
+    await expect(
+      page.getByRole("heading", { name, exact: true }),
+    ).toBeVisible();
+  }
   await expect(page.getByText("$169.99", { exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: "Next slide" }).click();
@@ -36,4 +43,21 @@ test("mobile menu opens and lists the navigation", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Contact" })).toBeHidden();
   await page.getByRole("button", { name: "Toggle mobile menu" }).click();
   await expect(page.getByRole("link", { name: "Contact" })).toBeVisible();
+});
+
+test("adding to the cart updates the counter and the nav reaches the demo notes", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("button", { name: "Cart, 0 items" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Add to cart" }).first().click();
+  await expect(
+    page.getByRole("button", { name: "Cart, 1 items" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "About" }).first().click();
+  await expect(
+    page.getByRole("heading", { name: "About this demo", exact: true }),
+  ).toBeInViewport();
 });
