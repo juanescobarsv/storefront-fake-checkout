@@ -10,9 +10,16 @@ import {
 interface HeaderProps {
   cartCount?: number;
   wishlistCount?: number;
+  query?: string;
+  onQueryChange?: (value: string) => void;
 }
 
-const Header = ({ cartCount = 0, wishlistCount = 0 }: HeaderProps) => {
+const Header = ({
+  cartCount = 0,
+  wishlistCount = 0,
+  query,
+  onQueryChange,
+}: HeaderProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -61,6 +68,8 @@ const Header = ({ cartCount = 0, wishlistCount = 0 }: HeaderProps) => {
                   type="text"
                   aria-label="Search products"
                   placeholder="Search..."
+                  value={query}
+                  onChange={(e) => onQueryChange?.(e.target.value)}
                   className="w-full px-3 py-2 text-xs border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-amber-950"
                 />
                 <button

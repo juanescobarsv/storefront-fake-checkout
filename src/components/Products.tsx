@@ -95,9 +95,14 @@ const products: Product[] = [
 interface ProductsProps {
   onAddToCart?: (id: number) => void;
   onToggleWishlist?: (id: number) => void;
+  query?: string;
 }
 
-const Products = ({ onAddToCart, onToggleWishlist }: ProductsProps) => {
+const Products = ({
+  onAddToCart,
+  onToggleWishlist,
+  query = "",
+}: ProductsProps) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [productsPerPage, setProductsPerPage] = useState(4);
 
@@ -118,7 +123,11 @@ const Products = ({ onAddToCart, onToggleWishlist }: ProductsProps) => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const totalSlides = Math.ceil(products.length / productsPerPage);
+  const needle = query.trim().toLowerCase();
+  const matches = needle
+    ? products.filter((p) => p.name.toLowerCase().includes(needle))
+    : products;
+  const totalSlides = Math.max(1, Math.ceil(matches.length / productsPerPage));
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev === totalSlides - 1 ? 0 : prev + 1));
   };
@@ -126,9 +135,10 @@ const Products = ({ onAddToCart, onToggleWishlist }: ProductsProps) => {
     setCurrentSlide((prev) => (prev === 0 ? totalSlides - 1 : prev - 1));
   };
 
-  const visibleProducts = products.slice(
-    currentSlide * productsPerPage,
-    (currentSlide + 1) * productsPerPage,
+  const slide = Math.min(currentSlide, totalSlides - 1);
+  const visibleProducts = matches.slice(
+    slide * productsPerPage,
+    (slide + 1) * productsPerPage,
   );
 
   return (
@@ -159,6 +169,11 @@ const Products = ({ onAddToCart, onToggleWishlist }: ProductsProps) => {
 
         <div className="relative overflow-hidden">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {visibleProducts.length === 0 && (
+              <p role="status" className="col-span-full text-gray-600">
+                No products match "{query}".
+              </p>
+            )}
             {visibleProducts.map((product) => (
               <div
                 key={product.id}
@@ -243,13 +258,13 @@ const Products = ({ onAddToCart, onToggleWishlist }: ProductsProps) => {
               key={index}
               type="button"
               aria-label={`Go to page ${index + 1}`}
-              aria-current={currentSlide === index ? "true" : undefined}
+              aria-current={slide === index ? "true" : undefined}
               onClick={() => setCurrentSlide(index)}
               className="w-6 h-6 flex items-center justify-center"
             >
               <span
                 className={`block w-3 h-3 rounded-full ${
-                  currentSlide === index ? "bg-red-950" : "bg-gray-400"
+                  slide === index ? "bg-red-950" : "bg-gray-400"
                 }`}
               />
             </button>

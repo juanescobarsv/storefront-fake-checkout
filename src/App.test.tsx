@@ -51,6 +51,24 @@ describe("App", () => {
     ).toBeInTheDocument();
   });
 
+  it("filters the products by the search text and says when nothing matches", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const box = screen.getByRole("textbox", { name: "Search products" });
+    await user.type(box, "laptop");
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Laptop" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { level: 3, name: "Smartphone" }),
+    ).toBeNull();
+    await user.clear(box);
+    await user.type(box, "zzz");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      'No products match "zzz".',
+    );
+  });
+
   it("describes the page as a demo without a checkout", () => {
     render(<App />);
     const footer = screen.getByRole("contentinfo");

@@ -6,6 +6,7 @@ import Products from "./components/Products";
 
 const App = () => {
   const [cartCount, setCartCount] = useState(0);
+  const [query, setQuery] = useState("");
   const [wishlist, setWishlist] = useState<number[]>([]);
 
   const toggleWishlist = (id: number) =>
@@ -15,9 +16,15 @@ const App = () => {
 
   return (
     <>
-      <Header cartCount={cartCount} wishlistCount={wishlist.length} />
+      <Header
+        cartCount={cartCount}
+        wishlistCount={wishlist.length}
+        query={query}
+        onQueryChange={setQuery}
+      />
       <Hero />
       <Products
+        query={query}
         onAddToCart={() => setCartCount((n) => n + 1)}
         onToggleWishlist={toggleWishlist}
       />
