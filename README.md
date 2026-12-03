@@ -125,6 +125,10 @@ npm run e2e
 
 v1.0.0. CI: GitHub Actions was unavailable at release time; release gated by local checks on 2026-12-02.
 
+## Pull request history
+
+The written trail of every merged pull request is in [docs/pr-history.md](docs/pr-history.md).
+
 ## Author
 
 **Juan Escobar**
