@@ -9,24 +9,23 @@ const Hero = () => {
             Discover the Best Deals on Top Products
           </h1>
           <p className="text-gray-700 text-base sm:text-lg mb-6">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. In mi leo,
-            aliquam at ipsum eu, scelerisque scelerisque felis. Mauris
-            malesuada, risus at laoreet dignissim, ante tortor malesuada libero,
-            non imperdiet augue velit sit amet justo. Aliquam imperdiet nulla
-            non nibh ornare vulputate.
+            A small storefront built as a UI exercise: browse the featured
+            products, add items to the cart or the wishlist and watch the
+            counters update. There is no checkout or payment; nothing is stored
+            or sent.
           </p>
           <div className="flex justify-center lg:justify-start gap-4">
             <a
-              href="/products"
+              href="#products"
               className="px-6 py-3 bg-red-700 text-white text-sm font-semibold rounded-lg shadow hover:bg-red-600 transition"
             >
               Shop Now{" "}
             </a>{" "}
             <a
-              href="/offers"
+              href="#about"
               className="px-6 py-3 border border-red-500 text-red-600 text-sm font-semibold rounded-lg hover:bg-red-200 transition"
             >
-              View Offers
+              About this demo
             </a>
           </div>
         </div>

@@ -28,7 +28,7 @@ interface Product {
 const products: Product[] = [
   {
     id: 1,
-    name: "Product",
+    name: "Smartphone",
     price: 99.99,
     rating: 4.2,
     image: product1,
@@ -36,7 +36,7 @@ const products: Product[] = [
   },
   {
     id: 2,
-    name: "Product",
+    name: "Laptop",
     price: 199.99,
     rating: 4.5,
     image: product2,
@@ -44,7 +44,7 @@ const products: Product[] = [
   },
   {
     id: 3,
-    name: "Product",
+    name: "Mirrorless Camera",
     price: 79.99,
     rating: 4.7,
     image: product3,
@@ -52,7 +52,7 @@ const products: Product[] = [
   },
   {
     id: 4,
-    name: "Product",
+    name: "Denim Jacket",
     price: 49.99,
     rating: 4.6,
     image: product4,
@@ -60,7 +60,7 @@ const products: Product[] = [
   },
   {
     id: 5,
-    name: "Product",
+    name: "LED Strip Lights",
     price: 129.99,
     rating: 4.5,
     image: product5,
@@ -68,7 +68,7 @@ const products: Product[] = [
   },
   {
     id: 6,
-    name: "Product",
+    name: "Graphic Long Sleeve Tee",
     price: 59.99,
     rating: 4.8,
     image: product6,
@@ -76,7 +76,7 @@ const products: Product[] = [
   },
   {
     id: 7,
-    name: "Product",
+    name: "Work Shirt",
     price: 69.99,
     rating: 4.1,
     image: product7,
@@ -84,7 +84,7 @@ const products: Product[] = [
   },
   {
     id: 8,
-    name: "Product",
+    name: "Snapback Cap",
     price: 59.99,
     rating: 4.3,
     image: product8,
@@ -92,7 +92,12 @@ const products: Product[] = [
   },
 ];
 
-const Products = () => {
+interface ProductsProps {
+  onAddToCart?: (id: number) => void;
+  onToggleWishlist?: (id: number) => void;
+}
+
+const Products = ({ onAddToCart, onToggleWishlist }: ProductsProps) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [productsPerPage, setProductsPerPage] = useState(4);
 
@@ -176,6 +181,7 @@ const Products = () => {
                   )}
                   <button
                     aria-label="Add to wishlist"
+                    onClick={() => onToggleWishlist?.(product.id)}
                     className="absolute top-3 left-3 p-2 bg-white rounded-full shadow-md hover:bg-red-100 text-gray-700"
                   >
                     <FiHeart size={18} />
@@ -219,6 +225,7 @@ const Products = () => {
 
                     <button
                       aria-label="Add to cart"
+                      onClick={() => onAddToCart?.(product.id)}
                       className="p-2 bg-red-900 rounded-full text-white hover:bg-red-700 transition-colors"
                     >
                       <FiShoppingCart size={18} />

@@ -12,9 +12,14 @@ describe("Hero", () => {
       }),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Shop Now" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Shop Now" })).toHaveAttribute(
+      "href",
+      "#products",
+    );
     expect(
-      screen.getByRole("link", { name: "View Offers" }),
-    ).toBeInTheDocument();
+      screen.getByRole("link", { name: "About this demo" }),
+    ).toHaveAttribute("href", "#about");
+    expect(document.body.textContent).not.toMatch(/lorem ipsum/i);
     expect(screen.getByRole("img")).toBeInTheDocument();
   });
 

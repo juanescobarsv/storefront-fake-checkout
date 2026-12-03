@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import Header from "./Header";
 
 describe("Header", () => {
-  it("renders the brand and the six navigation anchors", () => {
+  it("renders the brand and the navigation anchors", () => {
     render(<Header />);
     expect(screen.getByRole("link", { name: "ShopHere" })).toHaveAttribute(
       "href",
@@ -15,8 +15,6 @@ describe("Header", () => {
     expect([...links].map((a) => a.getAttribute("href"))).toEqual([
       "#home",
       "#products",
-      "#categories",
-      "#offers",
       "#about",
       "#contact",
     ]);
@@ -46,7 +44,7 @@ describe("Header", () => {
   });
 
   it("labels the search field and the cart button", () => {
-    render(<Header />);
+    render(<Header cartCount={5} wishlistCount={3} />);
     expect(
       screen.getByRole("textbox", { name: "Search products" }),
     ).toBeInTheDocument();
@@ -55,6 +53,16 @@ describe("Header", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Wishlist, 3 items" }),
+    ).toBeInTheDocument();
+  });
+
+  it("starts the counters at zero", () => {
+    render(<Header />);
+    expect(
+      screen.getByRole("button", { name: "Cart, 0 items" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Wishlist, 0 items" }),
     ).toBeInTheDocument();
   });
 
