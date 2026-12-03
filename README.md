@@ -1,6 +1,6 @@
 # Storefront with Fake Checkout: a React storefront UI with a responsive product carousel
 
-> Live demo: https://storefront-fake-checkout.vercel.app (fake checkout, no real payments). The GIF and screenshots below show the same flow.
+> Public repository. Live demo: https://storefront-fake-checkout.vercel.app (public; fake checkout, no real payments). The GIF and screenshots below show the same flow.
 
 ![Demo: scrolling from the hero to the Featured Products carousel and paging through the products with the arrow buttons](docs/demo.gif)
 
@@ -135,7 +135,13 @@ The written trail of every merged pull request is in [docs/pr-history.md](docs/p
 
 - GitHub: https://github.com/juanescobarSV
 - LinkedIn: https://www.linkedin.com/in/juanescobarsv/
-- Other projects:
+- Other projects (all public):
+  - https://github.com/juanescobarsv/agent-orchestrator
   - PR Review Copilot (pull request review tool): https://github.com/juanescobarsv/pr-review-copilot
   - Churn Radar (customer churn analytics): https://github.com/juanescobarsv/churn-radar
+  - https://github.com/juanescobarsv/field-copilot-mobile
+  - https://github.com/juanescobarsv/mcp-gateway
   - TeamBoard (team work-management SaaS): https://github.com/juanescobarsv/teamboard-saas
+  - https://github.com/juanescobarsv/validated-todo-list
+  - https://github.com/juanescobarsv/rick-and-morty-registry
+  - https://github.com/juanescobarsv/kanban-graphql-board

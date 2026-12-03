@@ -1,7 +1,7 @@
 # Project rules (copied from the portfolio factory)
 
 Follow the factory rules: TypeScript strict, tests with every change, conventional commits, one PR per task (squash). This repo uses npm (ADR-002) and keeps its original design (ADR-001).
-PRIVACY: this repo is PRIVATE and must stay private. Never run `gh repo edit --visibility public`, never publish anything externally. Never commit secrets; use `.env` (gitignored) and `.env.example`.
+Public repository and public demo. Never commit secrets, personal e-mail addresses or private data; the demo deployment stays read-only (PUBLIC_DEMO) where applicable. Never commit secrets; use `.env` (gitignored) and `.env.example`.
 Definition of done: `npm run format:check`, `npm run lint`, `npx tsc -b`, `npm run test:coverage`, `npm run build`, `npm run e2e` all pass; reviewer approved; docs updated; build-log entry.
 Log phases in docs/build-log.md and decisions in docs/decisions.md.
 
