@@ -170,7 +170,7 @@ const Products = () => {
                     className="w-full h-64 object-cover"
                   />
                   {product.discount > 0 && (
-                    <span className="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                    <span className="absolute top-3 right-3 bg-red-700 text-white text-xs font-bold px-2 py-1 rounded-full">
                       -{product.discount}%
                     </span>
                   )}
@@ -230,7 +230,7 @@ const Products = () => {
           </div>
         </div>
 
-        <div className="flex justify-center mt-6 space-x-2">
+        <div className="flex justify-center mt-6">
           {[...Array(totalSlides)].map((_, index) => (
             <button
               key={index}
@@ -238,10 +238,14 @@ const Products = () => {
               aria-label={`Go to page ${index + 1}`}
               aria-current={currentSlide === index ? "true" : undefined}
               onClick={() => setCurrentSlide(index)}
-              className={`w-3 h-3 rounded-full ${
-                currentSlide === index ? "bg-red-950" : "bg-gray-400"
-              }`}
-            ></button>
+              className="w-6 h-6 flex items-center justify-center"
+            >
+              <span
+                className={`block w-3 h-3 rounded-full ${
+                  currentSlide === index ? "bg-red-950" : "bg-gray-400"
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>

@@ -51,6 +51,13 @@ README rewritten to the factory template (sections that do not apply, such as ev
 
 Merged #11 (docker-compose) and Dependabot #4, #6, #8, #10 after local gates; closed #7 (ESLint 10 fails lint) and #9 (jest-dom 8 vs Vitest 3). README release note added; gated locally, see ADR-005.
 
+## PR: accessibility fixes (2026-12-02)
+
+- Lighthouse mobile accessibility 90 to 100 (local static server, 3 runs, measured on this branch alone: performance 78, best practices 96, SEO 91, unchanged; the images PR handles performance).
+- Badge contrast: red-500 became red-700 on the cart and wishlist count badges and the discount badge (5.49:1 and 6.42:1 against white).
+- The Wishlist and Cart buttons now have accessible names that include the visible count; the search button and the carousel dots have 24 px targets. The Header test was updated for the new names.
+- Not done: SEO meta description, cache headers and unused-JavaScript audits (out of scope).
+
 ## PR: images to WebP (2026-12-02)
 
 - The nine images the app uses were resized to their display size and re-encoded as WebP (each under 65 kB); `dist` went from about 2.9 MB to about 0.5 MB. README and docs media are untouched.

@@ -50,9 +50,11 @@ describe("Header", () => {
     expect(
       screen.getByRole("textbox", { name: "Search products" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Cart" })).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Wishlist" }),
+      screen.getByRole("button", { name: "Cart, 5 items" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Wishlist, 3 items" }),
     ).toBeInTheDocument();
   });
 

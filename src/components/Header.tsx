@@ -61,7 +61,7 @@ const Header = () => {
                   className="w-full px-3 py-2 text-xs border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-amber-950"
                 />
                 <button
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500 hover:text-red-600"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 p-1 text-gray-500 hover:text-red-600"
                   aria-label="Search Button"
                 >
                   <FiSearch size={16} />
@@ -71,19 +71,19 @@ const Header = () => {
             <div className="flex-items-center justify-end space-x-4 w-full md:w-auto">
               <button
                 className="relative p-2 text-gray-700 hover:text-red-600"
-                aria-label="Wishlist"
+                aria-label="Wishlist, 3 items"
               >
                 <FiHeart size={20} />
-                <span className="opacity-85 absolute -top-1 -right-1 bg-red-500 text-white text-xs *:rounded-full h-5 w-5 flex items-center justify-center">
+                <span className="opacity-85 absolute -top-1 -right-1 bg-red-700 text-white text-xs *:rounded-full h-5 w-5 flex items-center justify-center">
                   3
                 </span>
               </button>
               <button
                 className="relative p-2 text-gray-700 hover:text-red-600"
-                aria-label="Cart"
+                aria-label="Cart, 5 items"
               >
                 <FiShoppingCart size={20} />
-                <span className="opacity-85 absolute -top-1 -right-1 bg-red-500 text-white text-xs *:rounded-full h-5 w-5 flex items-center justify-center">
+                <span className="opacity-85 absolute -top-1 -right-1 bg-red-700 text-white text-xs *:rounded-full h-5 w-5 flex items-center justify-center">
                   5
                 </span>
               </button>
