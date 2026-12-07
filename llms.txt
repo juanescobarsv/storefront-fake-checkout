@@ -1,6 +1,7 @@
 # Storefront with Fake Checkout
 
 > A single-page e-commerce storefront UI: header with navigation, hero section and a responsive featured-products carousel. React 19, TypeScript, Vite and Tailwind CSS. All data is hard-coded; there is no cart logic, checkout, backend or network call yet.
+Portfolio with all projects: https://juanescobar.vercel.app
 
 - Repository: https://github.com/juanescobarsv/storefront-fake-checkout
 - Stack: React 19.1, TypeScript 5.8 (strict), Vite 6.3, Tailwind CSS 4.1, react-icons, Vitest 3, Testing Library, Playwright

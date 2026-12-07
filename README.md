@@ -4,6 +4,8 @@
 
 ![Demo: scrolling from the hero to the Featured Products carousel and paging through the products with the arrow buttons](docs/demo.gif)
 
+> **Portfolio:** this is one of ten projects. Case studies, architecture diagrams and proof for all of them: https://juanescobar.vercel.app
+
 Static fallback: [home screenshot](docs/screenshots/home.png) · [products screenshot](docs/screenshots/products.png).
 
 ## At a glance
@@ -133,6 +135,7 @@ The written trail of every merged pull request is in [docs/pr-history.md](docs/p
 
 **Juan Escobar**
 
+- Portfolio: https://juanescobar.vercel.app
 - GitHub: https://github.com/juanescobarSV
 - LinkedIn: https://www.linkedin.com/in/juanescobarsv/
 - Other projects (all public):
