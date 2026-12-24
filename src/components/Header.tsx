@@ -1,24 +1,27 @@
 import { useEffect, useState } from "react";
-import {
-  FiHeart,
-  FiMenu,
-  FiSearch,
-  FiShoppingCart,
-  FiUser,
-} from "react-icons/fi";
+import { FiHeart, FiMenu, FiSearch, FiShoppingCart } from "react-icons/fi";
 
 interface HeaderProps {
   cartCount?: number;
   wishlistCount?: number;
   query?: string;
   onQueryChange?: (value: string) => void;
+  onSearch?: () => void;
+  onOpenCart?: () => void;
+  onOpenShop?: () => void;
 }
+
+const countLabel = (name: string, count: number) =>
+  `${name}, ${count} ${count === 1 ? "item" : "items"}`;
 
 const Header = ({
   cartCount = 0,
   wishlistCount = 0,
   query,
   onQueryChange,
+  onSearch,
+  onOpenCart,
+  onOpenShop,
 }: HeaderProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -47,10 +50,14 @@ const Header = ({
             : "bg-gray-100 py-4"
         }`}
       >
-        <div className="max-x-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-3 md:gap-6">
             <div className="flex justify-between items-center w-full md:w-auto">
-              <a href="/" className="text-2xl font-bold text-red-600">
+              <a
+                href="#home"
+                onClick={onOpenShop}
+                className="text-2xl font-bold text-red-600"
+              >
                 ShopHere
               </a>
               <button
@@ -63,7 +70,14 @@ const Header = ({
               </button>
             </div>
             <div className="w-full md:flex-1 max-w-sm">
-              <div className="relative w-full">
+              <form
+                role="search"
+                className="relative w-full"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  onSearch?.();
+                }}
+              >
                 <input
                   type="text"
                   aria-label="Search products"
@@ -73,37 +87,34 @@ const Header = ({
                   className="w-full px-3 py-2 text-xs border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-amber-950"
                 />
                 <button
+                  type="submit"
                   className="absolute right-1 top-1/2 -translate-y-1/2 p-1 text-gray-500 hover:text-red-600"
-                  aria-label="Search Button"
+                  aria-label="Search"
                 >
                   <FiSearch size={16} />
                 </button>
-              </div>
+              </form>
             </div>
-            <div className="flex-items-center justify-end space-x-4 w-full md:w-auto">
-              <button
-                className="relative p-2 text-gray-700 hover:text-red-600"
-                aria-label={`Wishlist, ${wishlistCount} items`}
+            <div className="flex items-center justify-end space-x-4 w-full md:w-auto">
+              <span
+                role="img"
+                className="relative p-2 text-gray-700"
+                aria-label={countLabel("Wishlist", wishlistCount)}
               >
                 <FiHeart size={20} />
-                <span className="opacity-85 absolute -top-1 -right-1 bg-red-700 text-white text-xs *:rounded-full h-5 w-5 flex items-center justify-center">
+                <span className="opacity-85 absolute -top-1 -right-1 bg-red-700 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
                   {wishlistCount}
                 </span>
-              </button>
+              </span>
               <button
                 className="relative p-2 text-gray-700 hover:text-red-600"
-                aria-label={`Cart, ${cartCount} items`}
+                aria-label={countLabel("Cart", cartCount)}
+                onClick={onOpenCart}
               >
                 <FiShoppingCart size={20} />
-                <span className="opacity-85 absolute -top-1 -right-1 bg-red-700 text-white text-xs *:rounded-full h-5 w-5 flex items-center justify-center">
+                <span className="opacity-85 absolute -top-1 -right-1 bg-red-700 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
                   {cartCount}
                 </span>
-              </button>
-              <button
-                className="p-2 text-gray-700 hover:text-red-600"
-                aria-label="User"
-              >
-                <FiUser size={20} />
               </button>
             </div>
           </div>
@@ -118,6 +129,7 @@ const Header = ({
                 <li key={item.id}>
                   <a
                     href={item.link}
+                    onClick={onOpenShop}
                     className="hover:text-red-300 transition-colors"
                   >
                     {item.name}
@@ -132,6 +144,7 @@ const Header = ({
                 <a
                   key={item.id}
                   href={item.link}
+                  onClick={onOpenShop}
                   className="block hover:text-amber-600 text-sm font-medium"
                 >
                   {item.name}
