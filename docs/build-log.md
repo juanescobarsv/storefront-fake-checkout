@@ -13,7 +13,7 @@ Real stack from the lockfile: React 19.1.0, react-dom 19.1.0, react-icons 5.5.0,
 | tests                      | none existed                                                                      |
 | `npm audit`                | moderate/high advisories in dev tooling only (eslint chain); not touched this run |
 
-README claims vs code: the README was the untouched Vite template text. It makes no product claims, but it also says nothing true about the project. The code is a single-page storefront UI (header, hero, a product carousel) with hard-coded data. There is **no cart state, no checkout flow, no API or network call**, although the registry showcases `cart-state` and `checkout-flow`. The cart, wishlist and user buttons and the search box are static. Registry `ideas`, `polish_prs` and `live_url` were copied from another project and do not apply here.
+README claims vs code: the README was the untouched Vite template text. It makes no product claims, but it also says nothing true about the project. The code is a single-page storefront UI (header, hero, a product carousel) with hard-coded data. There is **no cart state, no checkout flow, no API or network call**. The cart, wishlist and user buttons and the search box are static.
 
 Known defects found (not fixed in the tests PR): `"sroll"` typo means the header never shrinks on scroll; icon-only buttons without accessible names, a duplicate `Wishlist` label on the cart button, unlabeled search input and pagination dots; Tailwind typos (`justify between`, `max-x-7xl`, `flex-items-center`, `*:rounded-full`); dead links `/products` and `/offers` in the hero; commented-out imports and unused assets.
 
@@ -23,21 +23,13 @@ Known defects found (not fixed in the tests PR): `"sroll"` typo means the header
 - ADR-002: keep npm as the package manager.
 - ADR-003: Vitest 3 rather than 4: `@testing-library/jest-dom` 8 needs Vitest 5, and npm's resolver crashed (`edgesOut`) on the Vitest 4 combination. jest-dom 6 and Vitest 3 install cleanly.
 
-## Branch ledger
-
-| Branch               | PR      | State       |
-| -------------------- | ------- | ----------- |
-| polish/tests-ci      | #1      | merged      |
-| polish/types-hygiene | #2      | merged      |
-| polish/docs          | pending | in progress |
-
 ## polish/types-hygiene (2026-12-02)
 
 Prettier + eslint-config-prettier, `Product` interface with the data hoisted out of the component, removed commented-out imports, fixed the `"sroll"` listener typo (the header now compacts on scroll as intended), accessible names for the search field, cart, wishlist and add-to-cart buttons and pagination dots (`aria-current`), `aria-expanded` on the menu toggle. The app has no GraphQL or network layer, so there are no operations to type. Left alone on purpose (visual): the Tailwind typos `justify between`, `max-x-7xl`, `flex-items-center`, `*:rounded-full`, and the dead hero links `/products` and `/offers`.
 
 ## polish/docs (2026-12-02)
 
-README rewritten to the factory template (sections that do not apply, such as evals, zero-config Docker demo and walkthrough, are omitted rather than padded), LICENSE, SECURITY.md, dependabot, llms.txt, CLAUDE.md, operating protocol, decisions (ADR-001..004). `live_url` is null in the registry, so `homepage` points to the repository README. PR 3 (feature) skipped: the app has no API, so a search feature would be new behaviour, not an upgrade.
+README rewritten (sections that do not apply, such as evals, zero-config Docker demo and walkthrough, are omitted rather than padded), LICENSE, SECURITY.md, dependabot, llms.txt, CLAUDE.md, decisions (ADR-001..004). PR 3 (feature) skipped: the app has no API, so a search feature would be new behaviour, not an upgrade.
 
 ## polish/demo-gif (2026-12-02)
 
@@ -64,3 +56,13 @@ Merged #11 (docker-compose) and Dependabot #4, #6, #8, #10 after local gates; cl
 - The hero image has explicit width and height and `fetchpriority="high"`; product images are lazy with explicit width and height. Tests pin these attributes.
 - Lighthouse mobile on the production build (local static server, 3 runs): performance 78 to about 95, LCP 5.7 s to about 2.4 to 2.9 s; accessibility 90, best practices 96 and SEO 91 unchanged (the accessibility PR handles the first). Note: on mobile the LCP element is the hero paragraph, not the image, so the priority hint helps desktop mostly; the gain comes from the lighter files.
 - Gates, local only (GitHub Actions is billing-blocked): lint, typecheck, unit tests, build, e2e.
+
+## PR: fake checkout and audit fixes (2026-12-24)
+
+- The repository was named after a checkout it did not have. It now has one: cart, delivery form with validation, approved or declined test card, confirmation. It is labelled as fake on every step. An e2e test asserts that the flow makes no network request and stores nothing.
+- Dead controls: the search button scrolls to the products, the cart button opens the cart, the hearts show their state. The user button is gone and the wishlist icon is now a plain counter.
+- Fixed the Tailwind typos left in earlier (`justify between`, `max-x-7xl`, `flex-items-center`, `*:rounded-full`).
+- Page title, description and icon replaced the Vite template ones; `/vite.svg` was a 404.
+- Removed 205 unused image files from `src/assets` (83 MB to 240 kB). They remain in the git history.
+- `npm audit`: 30 advisories to 7, none in production dependencies. `tailwindcss` and its Vite plugin moved to dev dependencies.
+- Internal agent protocol files removed. GitHub Actions runs again, so the notes that said otherwise are gone.

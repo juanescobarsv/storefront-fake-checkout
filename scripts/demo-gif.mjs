@@ -76,7 +76,27 @@ try {
     await grab();
   }
   await page.getByRole("button", { name: "Go to page 1" }).click();
+  await page.getByRole("button", { name: "Add Smartphone to cart" }).click();
+  await page.getByRole("button", { name: "Add Laptop to cart" }).click();
   await page.waitForTimeout(250);
+  await grab();
+  await page.getByRole("button", { name: "Cart, 2 items" }).click();
+  await page.waitForTimeout(250);
+  await grab();
+  await grab();
+  await page.getByRole("button", { name: "Go to the fake checkout" }).click();
+  await page.getByRole("button", { name: "Fill in sample details" }).click();
+  await page.waitForTimeout(250);
+  await grab();
+  await grab();
+  await page.screenshot({
+    path: "docs/screenshots/checkout.png",
+    fullPage: true,
+  });
+  await page.getByRole("button", { name: "Place fake order" }).click();
+  await page.waitForTimeout(250);
+  await grab();
+  await grab();
   await grab();
   await browser.close();
 

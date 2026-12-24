@@ -2,7 +2,7 @@
 
 ## ADR-001: keep the original design
 
-Status: accepted (2026-12-02). The visual design follows an external design brief, so it is preserved. The factory's Precision Console design system is not adopted. Rejected: restyling for consistency across projects.
+Status: accepted (2026-12-02). The visual design follows an external design brief, so it is preserved. Rejected: restyling it to match other projects.
 
 ## ADR-002: keep npm
 
@@ -18,4 +18,8 @@ Status: accepted (2026-12-02). The e2e spec aborts every request that is not to 
 
 ## ADR-005: local gate while Actions is unavailable
 
-Status: accepted (2026-12-02). The Actions quota for private repos was used up, so CI could not run. v1.0.0 and the Dependabot merges were gated by the same checks run locally on the PR head: format, lint, tsc, unit tests with coverage, build, e2e and `docker compose config`, plus a separate reviewer. Revisit when Actions is available.
+Status: accepted (2026-12-02). The Actions quota for private repos was used up, so CI could not run. v1.0.0 and the Dependabot merges were gated by the same checks run locally on the PR head: format, lint, tsc, unit tests with coverage, build, e2e and `docker compose config`, plus a separate reviewer. Superseded on 2026-12-24: Actions runs on every pull request again.
+
+## ADR-006: the checkout takes no card details
+
+Status: accepted (2026-12-24). The payment step only picks an outcome, approved or declined. Rejected: a realistic card form, because a visitor could type a real card number into a demo. The form data stays in memory, is never sent and is gone after a reload.

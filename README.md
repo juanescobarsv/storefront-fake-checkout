@@ -1,22 +1,24 @@
-# Storefront with Fake Checkout: a React storefront UI with a responsive product carousel
+# Storefront with Fake Checkout
 
-> Public repository. Live demo: https://storefront-fake-checkout.vercel.app (public; fake checkout, no real payments). The GIF and screenshots below show the same flow.
+[![CI](https://github.com/juanescobarsv/storefront-fake-checkout/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/juanescobarsv/storefront-fake-checkout/actions/workflows/ci.yml)
 
-![Demo: scrolling from the hero to the Featured Products carousel and paging through the products with the arrow buttons](docs/demo.gif)
+> Public repository. Live demo: https://storefront-fake-checkout.vercel.app (public). The checkout is fake: no payment is taken and nothing is sent.
+
+![Demo: paging through the Featured Products carousel, adding two products to the cart, filling in the fake checkout and reaching the fake order confirmation](docs/demo.gif)
 
 > **Portfolio:** this is one of ten projects. Case studies, architecture diagrams and proof for all of them: https://juanescobar.vercel.app
 
-Static fallback: [home screenshot](docs/screenshots/home.png) · [products screenshot](docs/screenshots/products.png).
+Static fallback: [home screenshot](docs/screenshots/home.png) · [products screenshot](docs/screenshots/products.png) · [checkout screenshot](docs/screenshots/checkout.png).
 
 ## At a glance
 
-- **What it is:** a single-page e-commerce storefront front end (ShopHere): sticky header with navigation and search field, a hero section and a "Featured Products" carousel.
-- **Problem it solves:** a practice storefront to explore responsive layout, carousel state and test coverage for a shop UI. The simulated checkout the name refers to is not built yet (see trade-offs).
-- **Key capabilities:** responsive carousel (1, 2, 3 or 4 products per page by viewport width) with arrows, wrap-around and pagination dots; sale price computed from list price and discount; mobile navigation menu; header that compacts on scroll; labelled controls for assistive technology.
+- **What it is:** a single-page e-commerce storefront front end (ShopHere): sticky header with navigation and search field, a hero section, a "Featured Products" carousel, a cart and a fake checkout.
+- **Problem it solves:** a practice storefront to explore responsive layout, cart state, form validation and test coverage for a shop UI, without touching real payments.
+- **Key capabilities:** responsive carousel (1, 2, 3 or 4 products per page by viewport width) with arrows, wrap-around and pagination dots; sale price computed from list price and discount; search that filters the products; cart with quantities; fake checkout with validation, a declined-card path and an order confirmation; mobile navigation menu; header that compacts on scroll; labelled controls for assistive technology.
 - **Tech stack:** React 19, TypeScript (strict), Vite, Tailwind CSS 4, react-icons, Vitest, Testing Library, Playwright, ESLint, Prettier, npm.
-- **Results (measured 2026-12-02, local run; reproduce with `npm run test:coverage` and `npm run e2e`):** 21 unit tests passing; 100% statement, branch, function and line coverage of `src`; 2 Playwright e2e tests passing against the production build; lint, typecheck and format check clean.
-- **Status and version:** 0.0.0 (unreleased), 2026-12-02.
-- **Data:** synthetic. Eight hard-coded products with placeholder names; hero text is lorem ipsum.
+- **Results (measured 2026-12-24; reproduce with `npm run test:coverage` and `npm run e2e`):** 47 unit tests passing; 100% statement, branch, function and line coverage of `src`; 5 Playwright e2e tests passing against the production build; lint, typecheck and format check clean.
+- **Status and version:** 1.1.0, 2026-12-24.
+- **Data:** synthetic. Eight hard-coded products. The cart lives in memory and is lost on reload; nothing you type is stored or sent.
 - **Where to look:** [Decisions](docs/decisions.md) · [Build log](docs/build-log.md)
 
 ## Contents
@@ -33,13 +35,19 @@ A small storefront UI built to practise component structure, responsive behaviou
 - Previous and next arrows that wrap around, plus pagination dots with accessible names and `aria-current`.
 - Sale price = list price minus the discount percentage, with the list price struck through and a discount badge (none when the discount is 0).
 - Sticky header with a navigation bar, a mobile menu (`aria-expanded`) and a bar that compacts on scroll.
+- Search box that filters the carousel by product name, with a message when nothing matches.
+- Wishlist hearts that show their state, and cart and wishlist counters in the header.
+- Cart: change quantities, remove products, see the total. Totals are computed in whole cents.
+- Fake checkout, labelled as fake on every step: delivery form with inline errors, a choice between an approved and a declined test card (there is no card form), and an order confirmation.
 - Hero section with headline and two calls to action.
 
 ## Screenshots
 
 ![Home page: ShopHere header with search and navigation, and the hero section with the headline "Discover the Best Deals on Top Products"](docs/screenshots/home.png)
 
-![Featured Products carousel showing three discounted products with and star ratings](docs/screenshots/products.png)
+![Featured Products carousel showing products with sale prices, discount badges and star ratings](docs/screenshots/products.png)
+
+![Fake checkout page: a notice that this is a demo, the delivery form with sample details and the order summary](docs/screenshots/checkout.png)
 
 Regenerate the GIF and screenshots from the production build, with all external requests blocked, using `npm run demo:gif` (needs `npx playwright install chromium` once).
 
@@ -51,36 +59,44 @@ flowchart LR
   App --> Header
   App --> Hero
   App --> Products
-  Products -->|hard-coded list| Data[Product array]
+  App --> Footer
+  App -->|cart lines| Cart
+  App -->|cart lines| Checkout
+  Checkout -->|valid details, approved card| App
+  App -->|order| Confirmation
+  App --> Rules[checkout.ts: cart maths and validation]
+  Checkout --> Rules
+  Products -->|hard-coded list| Data[products.ts]
   Products -->|window resize| Pager[page size and slide state]
 ```
 
-There is no backend, API or global state: each component owns its local state with `useState`. Decisions are in [docs/decisions.md](docs/decisions.md).
+There is no backend or API. `App` owns the current view, the cart and the wishlist; the carousel and the checkout form keep their own local state. Decisions are in [docs/decisions.md](docs/decisions.md).
 
 ## Key decisions: why X over Y
 
 - **Keep the original design over adopting a shared design system:** the look follows an external design brief ([ADR-001](docs/decisions.md)).
 - **Keep npm over switching to pnpm:** the repo already had a lockfile and nothing needed pnpm ([ADR-002](docs/decisions.md)).
 - **Vitest 3 over Vitest 4:** jest-dom 8 needs Vitest 5 and npm's resolver crashed on the Vitest 4 combination ([ADR-003](docs/decisions.md)).
+- **No card form over a mock one:** a page that asks for card numbers could collect real ones by mistake, so the payment step only picks an outcome ([ADR-006](docs/decisions.md)).
 - **Network-free e2e over live-service tests:** the Playwright spec aborts every non-local request ([ADR-004](docs/decisions.md)).
 
 ## Tech stack
 
-- **UI:** React 19.1, Tailwind CSS 4.1 (via `@tailwindcss/vite`), react-icons 5.5
-- **Language and build:** TypeScript 5.8 (strict), Vite 6.3
+- **UI:** React 19.3, Tailwind CSS 4.3 (via `@tailwindcss/vite`), react-icons 5.7
+- **Language and build:** TypeScript 5.8 (strict), Vite 6.4
 - **Testing:** Vitest 3 with v8 coverage, Testing Library, Playwright 1.65
 - **Quality:** ESLint 9, Prettier 3
 - **Package manager:** npm (versions from `package-lock.json`)
 
 ## Quality
 
-| Metric                | Value (from real runs, 2026-12-02)                                                                                                          |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Unit tests / coverage | 21 passing; 100% statements, branches, functions, lines (`npm run test:coverage`, 80% floor enforced)                                       |
-| e2e                   | 2 Playwright tests on the production build, all external requests aborted (`npm run e2e`)                                                   |
-| Lint / format / types | `npm run lint`, `npm run format:check`, `npx tsc -b` all clean                                                                              |
-| Lighthouse            | not measured                                                                                                                                |
-| CI                    | `.github/workflows/ci.yml` exists but has never run: GitHub Actions does not start jobs on this account (billing). Local runs are the gate. |
+| Metric                | Value (from real runs, 2026-12-24)                                                                    |
+| --------------------- | ----------------------------------------------------------------------------------------------------- |
+| Unit tests / coverage | 47 passing; 100% statements, branches, functions, lines (`npm run test:coverage`, 80% floor enforced) |
+| e2e                   | 5 Playwright tests on the production build, all external requests aborted (`npm run e2e`)             |
+| Lint / format / types | `npm run lint`, `npm run format:check`, `npx tsc -b` all clean                                        |
+| Lighthouse            | mobile accessibility 100, performance about 95 (local, 2026-12-02, before the checkout was added)     |
+| CI                    | `.github/workflows/ci.yml` runs all of the above on every pull request and push to `main`.            |
 
 ## Built with agents
 
@@ -117,15 +133,11 @@ npm run e2e
 
 ## Trade-offs and what I would do next
 
-- The "fake checkout" is not implemented: no cart state, checkout flow or API. The cart, wishlist, user and add-to-cart buttons and the search box are static.
-- Known visual typos in Tailwind classes (`justify between`, `max-x-7xl`, `flex-items-center`) and dead hero links (`/products`, `/offers`) were left to keep the look unchanged.
-- Product cards are not keyboard-actionable elements; there is nothing to activate yet.
-- Next: cart state with a simulated checkout, product search that filters the list, generated product data from a typed fixture or API, a Lighthouse run.
-- Dev-tool advisories reported by `npm audit` are in the ESLint toolchain and were not upgraded this run.
-
-## Release
-
-v1.0.0. CI: GitHub Actions was unavailable at release time; release gated by local checks on 2026-12-02.
+- The cart is not saved: a reload empties it. That keeps the promise that nothing is stored.
+- Cart, checkout and confirmation have no URL of their own, so the browser Back button leaves the site instead of going back a step. A router would fix it.
+- Product cards are not links; there is no product page.
+- Next: a URL per step, a Lighthouse run that covers the checkout.
+- `npm audit` reports no advisories in production dependencies. The 7 left are in Vitest 3 and its tooling and need a major upgrade ([ADR-003](docs/decisions.md)).
 
 ## Pull request history
 
