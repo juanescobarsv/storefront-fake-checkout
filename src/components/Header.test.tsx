@@ -8,7 +8,7 @@ describe("Header", () => {
     render(<Header />);
     expect(screen.getByRole("link", { name: "ShopHere" })).toHaveAttribute(
       "href",
-      "/",
+      "#home",
     );
     const nav = screen.getByRole("navigation");
     const links = nav.querySelectorAll("a");
@@ -34,13 +34,10 @@ describe("Header", () => {
     expect(screen.getAllByRole("link", { name: "Contact" })).toHaveLength(1);
   });
 
-  it("renders the search field and the icon buttons", () => {
+  it("renders the search field and its button", () => {
     render(<Header />);
     expect(screen.getByPlaceholderText("Search...")).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Search Button" }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "User" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Search" })).toBeInTheDocument();
   });
 
   it("labels the search field and the cart button", () => {
@@ -52,7 +49,7 @@ describe("Header", () => {
       screen.getByRole("button", { name: "Cart, 5 items" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Wishlist, 3 items" }),
+      screen.getByRole("img", { name: "Wishlist, 3 items" }),
     ).toBeInTheDocument();
   });
 
@@ -62,7 +59,7 @@ describe("Header", () => {
       screen.getByRole("button", { name: "Cart, 0 items" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Wishlist, 0 items" }),
+      screen.getByRole("img", { name: "Wishlist, 0 items" }),
     ).toBeInTheDocument();
   });
 

@@ -5,9 +5,8 @@ const Footer = () => (
         <h2 className="text-2xl font-bold mb-3">About this demo</h2>
         <p className="max-w-2xl text-gray-700">
           ShopHere is a fake storefront made as a front-end exercise. Products,
-          prices and discounts are sample data. The cart and wishlist counters
-          work in the page only: there is no checkout, no account and no
-          payment.
+          prices and discounts are sample data. The checkout is fake: no payment
+          is taken, no order is placed and nothing you type is stored or sent.
         </p>
       </div>
     </section>

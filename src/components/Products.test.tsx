@@ -102,11 +102,11 @@ describe("Products", () => {
     setWidth(1280);
     const user = userEvent.setup();
     render(<Products />);
-    expect(screen.getAllByRole("button", { name: "Add to cart" })).toHaveLength(
-      4,
-    );
     expect(
-      screen.getAllByRole("button", { name: "Add to wishlist" }),
+      screen.getAllByRole("button", { name: /^Add .+ to cart$/ }),
+    ).toHaveLength(4);
+    expect(
+      screen.getAllByRole("button", { name: /^Add .+ to wishlist$/ }),
     ).toHaveLength(4);
     expect(dots()[0]).toHaveAttribute("aria-current", "true");
     expect(dots()[1]).not.toHaveAttribute("aria-current");

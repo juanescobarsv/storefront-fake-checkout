@@ -10,9 +10,8 @@ const Hero = () => {
           </h1>
           <p className="text-gray-700 text-base sm:text-lg mb-6">
             A small storefront built as a UI exercise: browse the featured
-            products, add items to the cart or the wishlist and watch the
-            counters update. There is no checkout or payment; nothing is stored
-            or sent.
+            products, add items to the cart and go through a fake checkout. No
+            payment is taken; nothing is stored or sent.
           </p>
           <div className="flex justify-center lg:justify-start gap-4">
             <a
@@ -33,7 +32,7 @@ const Hero = () => {
         <div className="w-full lg:w-1/2 flex justify-center">
           <img
             src={hero}
-            alt="Hero Image"
+            alt="Front and back of a dark blue smartphone"
             width={896}
             height={400}
             fetchPriority="high"

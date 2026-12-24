@@ -1,13 +1,4 @@
 import { useEffect, useState } from "react";
-import product1 from "../assets/products/1.webp";
-import product2 from "../assets/products/2.webp";
-import product3 from "../assets/products/3.webp";
-import product4 from "../assets/products/4.webp";
-import product5 from "../assets/products/5.webp";
-import product6 from "../assets/products/6.webp";
-import product7 from "../assets/products/7.webp";
-import product8 from "../assets/products/8.webp";
-
 import {
   FiChevronLeft,
   FiChevronRight,
@@ -15,93 +6,20 @@ import {
   FiShoppingCart,
   FiStar,
 } from "react-icons/fi";
-
-interface Product {
-  id: number;
-  name: string;
-  price: number;
-  rating: number;
-  image: string;
-  discount: number;
-}
-
-const products: Product[] = [
-  {
-    id: 1,
-    name: "Smartphone",
-    price: 99.99,
-    rating: 4.2,
-    image: product1,
-    discount: 20,
-  },
-  {
-    id: 2,
-    name: "Laptop",
-    price: 199.99,
-    rating: 4.5,
-    image: product2,
-    discount: 15,
-  },
-  {
-    id: 3,
-    name: "Mirrorless Camera",
-    price: 79.99,
-    rating: 4.7,
-    image: product3,
-    discount: 10,
-  },
-  {
-    id: 4,
-    name: "Denim Jacket",
-    price: 49.99,
-    rating: 4.6,
-    image: product4,
-    discount: 0,
-  },
-  {
-    id: 5,
-    name: "LED Strip Lights",
-    price: 129.99,
-    rating: 4.5,
-    image: product5,
-    discount: 25,
-  },
-  {
-    id: 6,
-    name: "Graphic Long Sleeve Tee",
-    price: 59.99,
-    rating: 4.8,
-    image: product6,
-    discount: 5,
-  },
-  {
-    id: 7,
-    name: "Work Shirt",
-    price: 69.99,
-    rating: 4.1,
-    image: product7,
-    discount: 5,
-  },
-  {
-    id: 8,
-    name: "Snapback Cap",
-    price: 59.99,
-    rating: 4.3,
-    image: product8,
-    discount: 5,
-  },
-];
+import { formatCents, priceInCents, products } from "../products";
 
 interface ProductsProps {
   onAddToCart?: (id: number) => void;
   onToggleWishlist?: (id: number) => void;
   query?: string;
+  wishlist?: number[];
 }
 
 const Products = ({
   onAddToCart,
   onToggleWishlist,
   query = "",
+  wishlist = [],
 }: ProductsProps) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [productsPerPage, setProductsPerPage] = useState(4);
@@ -144,7 +62,7 @@ const Products = ({
   return (
     <section id="products" className="py-12 scroll-mt-20 bg-gray-50">
       <div className="container mx-auto px-4">
-        <div className="flex justify between items-center mb-8">
+        <div className="flex justify-between items-center mb-8">
           <h2 className="md:text-3xl text-2xl font-bold text-amber-900">
             Featured Products
           </h2>
@@ -195,11 +113,17 @@ const Products = ({
                     </span>
                   )}
                   <button
-                    aria-label="Add to wishlist"
+                    aria-label={`Add ${product.name} to wishlist`}
+                    aria-pressed={wishlist.includes(product.id)}
                     onClick={() => onToggleWishlist?.(product.id)}
-                    className="absolute top-3 left-3 p-2 bg-white rounded-full shadow-md hover:bg-red-100 text-gray-700"
+                    className="absolute top-3 left-3 p-2 bg-white rounded-full shadow-md hover:bg-red-100 text-gray-700 aria-pressed:text-red-700"
                   >
-                    <FiHeart size={18} />
+                    <FiHeart
+                      size={18}
+                      className={
+                        wishlist.includes(product.id) ? "fill-current" : ""
+                      }
+                    />
                   </button>
                 </div>
 
@@ -226,10 +150,7 @@ const Products = ({
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="text-lg font-bold text-red-600">
-                        $
-                        {(product.price * (1 - product.discount / 100)).toFixed(
-                          2,
-                        )}
+                        {formatCents(priceInCents(product))}
                       </span>
                       {product.discount > 0 && (
                         <span className="text-sm text-gray-500 line-through ml-2">
@@ -239,7 +160,7 @@ const Products = ({
                     </div>
 
                     <button
-                      aria-label="Add to cart"
+                      aria-label={`Add ${product.name} to cart`}
                       onClick={() => onAddToCart?.(product.id)}
                       className="p-2 bg-red-900 rounded-full text-white hover:bg-red-700 transition-colors"
                     >
