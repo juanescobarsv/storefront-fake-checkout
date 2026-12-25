@@ -10,7 +10,7 @@ Status: accepted (2026-12-02). The repo already uses npm with a committed `packa
 
 ## ADR-003: Vitest 3 with jest-dom 6
 
-Status: accepted (2026-12-02). `@testing-library/jest-dom` 8 needs Vitest 5, and npm's resolver crashed on the Vitest 4 combination. Vitest 3 with jest-dom 6 installs cleanly. Revisit when upgrading test tooling.
+Status: accepted (2026-12-02). `@testing-library/jest-dom` 8 needs Vitest 5, and npm's resolver crashed on the Vitest 4 combination. Vitest 3 with jest-dom 6 installs cleanly. Revisit when upgrading test tooling. Superseded on 2026-12-24: Vitest 5 with jest-dom 8, which clears the 7 remaining `npm audit` advisories.
 
 ## ADR-004: network-free tests
 
