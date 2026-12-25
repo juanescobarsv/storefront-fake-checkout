@@ -5,5 +5,5 @@ Portfolio with all projects: https://juanescobar.vercel.app
 
 - Repository: https://github.com/juanescobarsv/storefront-fake-checkout
 - Stack: React 19.3, TypeScript 5.8 (strict), Vite 6.4, Tailwind CSS 4.3, react-icons, Vitest 3, Testing Library, Playwright
-- Results (2026-12-24): 47 unit tests, 100% line and branch coverage of src, 5 Playwright e2e tests, lint and format clean
+- Results (2026-12-24): 50 unit tests, 100% line and branch coverage of src, 7 Playwright e2e tests, lint and format clean
 - Docs: [README](README.md), [decisions](docs/decisions.md), [build log](docs/build-log.md)
