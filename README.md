@@ -76,15 +76,15 @@ There is no backend or API. `App` owns the current view, the cart and the wishli
 
 - **Keep the original design over adopting a shared design system:** the look follows an external design brief ([ADR-001](docs/decisions.md)).
 - **Keep npm over switching to pnpm:** the repo already had a lockfile and nothing needed pnpm ([ADR-002](docs/decisions.md)).
-- **Vitest 3 over Vitest 4:** jest-dom 8 needs Vitest 5 and npm's resolver crashed on the Vitest 4 combination ([ADR-003](docs/decisions.md)).
+- **Vitest 5 with jest-dom 8 over staying on Vitest 3:** Vitest 3 and its tooling carried the last open `npm audit` advisories ([ADR-003](docs/decisions.md)).
 - **No card form over a mock one:** a page that asks for card numbers could collect real ones by mistake, so the payment step only picks an outcome ([ADR-006](docs/decisions.md)).
 - **Network-free e2e over live-service tests:** the Playwright spec aborts every non-local request ([ADR-004](docs/decisions.md)).
 
 ## Tech stack
 
 - **UI:** React 19.3, Tailwind CSS 4.3 (via `@tailwindcss/vite`), react-icons 5.7
-- **Language and build:** TypeScript 5.8 (strict), Vite 6.4
-- **Testing:** Vitest 3 with v8 coverage, Testing Library, Playwright 1.65
+- **Language and build:** TypeScript 5.9 (strict), Vite 6.4
+- **Testing:** Vitest 5 with v8 coverage, Testing Library, Playwright 1.66
 - **Quality:** ESLint 9, Prettier 3
 - **Package manager:** npm (versions from `package-lock.json`)
 
@@ -137,7 +137,7 @@ npm run e2e
 - Cart, checkout and confirmation have no URL of their own, so the browser Back button leaves the site instead of going back a step. A router would fix it.
 - Product cards are not links; there is no product page.
 - Next: a URL per step, a Lighthouse run that covers the checkout.
-- `npm audit` reports no advisories in production dependencies. The 7 left are in Vitest 3 and its tooling and need a major upgrade ([ADR-003](docs/decisions.md)).
+- `npm audit` reports no advisories (2026-12-24). Major upgrades still open: Vite 8 with `@vitejs/plugin-react` 6, and ESLint 10.
 
 ## Pull request history
 

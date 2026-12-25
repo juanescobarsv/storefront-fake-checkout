@@ -73,3 +73,8 @@ Merged #11 (docker-compose) and Dependabot #4, #6, #8, #10 after local gates; cl
 - Placing an order clears the search, so "Back to the shop" lists every product again.
 - A long unbroken name or city wraps on the confirmation page. At 390px it made the page scroll sideways.
 - Tests: 50 unit, 7 e2e. The new tests failed before the fixes.
+
+## Dependency update (2026-12-24)
+
+- In-range updates, TypeScript 5.9, Vitest 3 to 5 and jest-dom 6 to 8. `npm audit`: 7 advisories to 0.
+- Left for a separate change: Vite 8 with `@vitejs/plugin-react` 6, ESLint 10.
