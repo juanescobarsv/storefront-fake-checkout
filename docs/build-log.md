@@ -87,3 +87,7 @@ Merged #11 (docker-compose) and Dependabot #4, #6, #8, #10 after local gates; cl
 - Prices are whole cents, so a half cent always rounds up.
 - Tests that could not fail were replaced: rounding, filled stars, the second order number and every page of the phone carousel. Each of the four faults found by the review now fails a test.
 - Tests: 66 unit, 9 e2e. The new behaviour tests failed before the fixes.
+
+## Shorter demo GIF (2026-12-24)
+
+- `docs/demo.gif` runs 9.86 s instead of 11.9 s: the same 17 frames at 580 ms each instead of 700 ms.
