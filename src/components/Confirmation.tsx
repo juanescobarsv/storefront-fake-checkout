@@ -10,11 +10,11 @@ interface ConfirmationProps {
 const Confirmation = ({ order, onOpenShop }: ConfirmationProps) => (
   <main className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
     <ViewHeading>Fake order confirmed</ViewHeading>
-    <p className="mb-2 text-gray-800">
+    <p className="mb-2 text-gray-800 break-words">
       Thank you, {order.details.name.trim()}. Your demo order number is{" "}
       <strong>{order.number}</strong>.
     </p>
-    <p className="mb-6 text-gray-700">
+    <p className="mb-6 text-gray-700 break-words">
       No payment was taken, no email was sent and nothing will be delivered to{" "}
       {order.details.city.trim()}.
     </p>

@@ -46,11 +46,13 @@ const App = () => {
     setOrdersPlaced(ordersPlaced + 1);
     setView({ name: "confirmation", order: { number, details, lines } });
     setCart({});
+    setQuery("");
   };
 
   return (
     <>
       <Header
+        viewName={view.name}
         cartCount={cartCount(cart)}
         wishlistCount={wishlist.length}
         query={query}

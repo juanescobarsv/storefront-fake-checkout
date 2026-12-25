@@ -1,6 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import Header from "./Header";
 
 describe("Header", () => {
@@ -32,6 +32,33 @@ describe("Header", () => {
       screen.getByRole("button", { name: "Toggle mobile menu" }),
     );
     expect(screen.getAllByRole("link", { name: "Contact" })).toHaveLength(1);
+  });
+
+  it("closes the mobile menu when one of its links is followed", async () => {
+    const user = userEvent.setup();
+    const onOpenShop = vi.fn();
+    render(<Header onOpenShop={onOpenShop} />);
+    await user.click(
+      screen.getByRole("button", { name: "Toggle mobile menu" }),
+    );
+    const [, menuLink] = screen.getAllByRole("link", { name: "Contact" });
+    await user.click(menuLink);
+    expect(onOpenShop).toHaveBeenCalledTimes(1);
+    expect(screen.getAllByRole("link", { name: "Contact" })).toHaveLength(1);
+  });
+
+  it("closes the mobile menu when a search is submitted or the view changes", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<Header viewName="shop" />);
+    const toggle = screen.getByRole("button", { name: "Toggle mobile menu" });
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await user.click(screen.getByRole("button", { name: "Search" }));
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    rerender(<Header viewName="cart" />);
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
   it("renders the search field and its button", () => {

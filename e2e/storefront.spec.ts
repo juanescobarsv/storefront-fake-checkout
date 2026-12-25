@@ -124,3 +124,59 @@ test("the navigation leaves the cart and reaches the section", async ({
     page.getByRole("heading", { name: "Featured Products" }),
   ).toBeInViewport();
 });
+
+test("the mobile menu closes when a link is followed or the view changes", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Toggle mobile menu" });
+  // The desktop links are in the page too, but hidden at this width.
+  const productsLink = page
+    .getByRole("link", { name: "Products", exact: true })
+    .filter({ visible: true });
+
+  await toggle.click();
+  await productsLink.click();
+  await expect(productsLink).toHaveCount(0);
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(
+    page.getByRole("heading", { name: "Featured Products" }),
+  ).toBeInViewport();
+
+  await page.getByRole("button", { name: "Add Smartphone to cart" }).click();
+  await toggle.click();
+  await expect(productsLink).toBeVisible();
+  await page.getByRole("button", { name: "Cart, 1 item" }).click();
+  await expect(productsLink).toHaveCount(0);
+
+  await toggle.click();
+  await expect(productsLink).toBeVisible();
+  await page.getByRole("button", { name: "Go to the fake checkout" }).click();
+  await expect(productsLink).toHaveCount(0);
+});
+
+test("a long unbroken name and city stay inside a phone screen", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Add Smartphone to cart" }).click();
+  await page.getByRole("button", { name: "Cart, 1 item" }).click();
+  await page.getByRole("button", { name: "Go to the fake checkout" }).click();
+  await page.getByRole("button", { name: "Fill in sample details" }).click();
+  const name = "N".repeat(80);
+  const city = "C".repeat(80);
+  await page.getByLabel("Full name").fill(name);
+  await page.getByLabel("City").fill(city);
+  await page.getByRole("button", { name: "Place fake order" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Fake order confirmed" }),
+  ).toBeVisible();
+  await expect(page.getByText(name)).toBeVisible();
+  await expect(page.getByText(city)).toBeVisible();
+  // A string, because the e2e files are type-checked without the DOM library.
+  expect(
+    await page.evaluate<number>("document.documentElement.scrollWidth"),
+  ).toBe(390);
+});

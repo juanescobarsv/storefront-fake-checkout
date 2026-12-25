@@ -66,3 +66,10 @@ Merged #11 (docker-compose) and Dependabot #4, #6, #8, #10 after local gates; cl
 - Removed 205 unused image files from `src/assets` (83 MB to 240 kB). They remain in the git history.
 - `npm audit`: 30 advisories to 7, none in production dependencies. `tailwindcss` and its Vite plugin moved to dev dependencies.
 - Internal agent protocol files removed. GitHub Actions runs again, so the notes that said otherwise are gone.
+
+## PR: second audit pass, as a visitor (2026-12-24)
+
+- The mobile menu closes when a link is followed, a search is submitted or the view changes. It used to stay open over the products, the cart and the confirmation.
+- Placing an order clears the search, so "Back to the shop" lists every product again.
+- A long unbroken name or city wraps on the confirmation page. At 390px it made the page scroll sideways.
+- Tests: 50 unit, 7 e2e. The new tests failed before the fixes.

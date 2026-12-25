@@ -218,6 +218,30 @@ describe("cart and fake checkout", () => {
     ).toBeInTheDocument();
   });
 
+  it("shows every product again after an order that started from a search", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const box = () => screen.getByRole("textbox", { name: "Search products" });
+    await user.type(box(), "laptop");
+    await user.click(
+      screen.getByRole("button", { name: "Add Laptop to cart" }),
+    );
+    await user.click(screen.getByRole("button", { name: "Cart, 1 item" }));
+    expect(box()).toHaveValue("laptop");
+    await user.click(
+      screen.getByRole("button", { name: "Go to the fake checkout" }),
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Fill in sample details" }),
+    );
+    await user.click(screen.getByRole("button", { name: "Place fake order" }));
+    await user.click(screen.getByRole("button", { name: "Back to the shop" }));
+    expect(box()).toHaveValue("");
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Smartphone" }),
+    ).toBeInTheDocument();
+  });
+
   it("goes back to the cart from the checkout", async () => {
     const user = await openCheckout();
     await user.type(screen.getByLabelText("City"), "Exampleville");

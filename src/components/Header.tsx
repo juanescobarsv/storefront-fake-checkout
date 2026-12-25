@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { FiHeart, FiMenu, FiSearch, FiShoppingCart } from "react-icons/fi";
 
 interface HeaderProps {
+  viewName?: string;
   cartCount?: number;
   wishlistCount?: number;
   query?: string;
@@ -15,6 +16,7 @@ const countLabel = (name: string, count: number) =>
   `${name}, ${count} ${count === 1 ? "item" : "items"}`;
 
 const Header = ({
+  viewName,
   cartCount = 0,
   wishlistCount = 0,
   query,
@@ -33,6 +35,18 @@ const Header = ({
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Also close on a view change that starts outside the header, such as "Go to the fake checkout".
+  const [lastViewName, setLastViewName] = useState(viewName);
+  if (viewName !== lastViewName) {
+    setLastViewName(viewName);
+    setIsMobileMenuOpen(false);
+  }
+
+  const followLink = () => {
+    setIsMobileMenuOpen(false);
+    onOpenShop?.();
+  };
 
   const navItems = [
     { id: 1, name: "Home", link: "#home" },
@@ -55,7 +69,7 @@ const Header = ({
             <div className="flex justify-between items-center w-full md:w-auto">
               <a
                 href="#home"
-                onClick={onOpenShop}
+                onClick={followLink}
                 className="text-2xl font-bold text-red-600"
               >
                 ShopHere
@@ -75,6 +89,7 @@ const Header = ({
                 className="relative w-full"
                 onSubmit={(e) => {
                   e.preventDefault();
+                  setIsMobileMenuOpen(false);
                   onSearch?.();
                 }}
               >
@@ -129,7 +144,7 @@ const Header = ({
                 <li key={item.id}>
                   <a
                     href={item.link}
-                    onClick={onOpenShop}
+                    onClick={followLink}
                     className="hover:text-red-300 transition-colors"
                   >
                     {item.name}
@@ -144,7 +159,7 @@ const Header = ({
                 <a
                   key={item.id}
                   href={item.link}
-                  onClick={onOpenShop}
+                  onClick={followLink}
                   className="block hover:text-amber-600 text-sm font-medium"
                 >
                   {item.name}
