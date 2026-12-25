@@ -16,7 +16,7 @@ Static fallback: [home screenshot](docs/screenshots/home.png) · [products scree
 - **Problem it solves:** a practice storefront to explore responsive layout, cart state, form validation and test coverage for a shop UI, without touching real payments.
 - **Key capabilities:** responsive carousel (1, 2, 3 or 4 products per page by viewport width) with arrows, wrap-around and pagination dots; sale price computed from list price and discount; search that filters the products; cart with quantities; fake checkout with validation, a declined-card path and an order confirmation; mobile navigation menu; header that compacts on scroll; labelled controls for assistive technology.
 - **Tech stack:** React 19, TypeScript (strict), Vite, Tailwind CSS 4, react-icons, Vitest, Testing Library, Playwright, ESLint, Prettier, npm.
-- **Results (measured 2026-12-24; reproduce with `npm run test:coverage` and `npm run e2e`):** 50 unit tests passing; 100% statement, branch, function and line coverage of `src`; 7 Playwright e2e tests passing against the production build; lint, typecheck and format check clean.
+- **Results (measured 2026-12-24; reproduce with `npm run test:coverage` and `npm run e2e`):** 66 unit tests passing; 100% statement, branch, function and line coverage of `src`; 9 Playwright e2e tests passing against the production build; lint, typecheck and format check clean.
 - **Status and version:** 1.1.0, 2026-12-24.
 - **Data:** synthetic. Eight hard-coded products. The cart lives in memory and is lost on reload; nothing you type is stored or sent.
 - **Where to look:** [Decisions](docs/decisions.md) · [Build log](docs/build-log.md)
@@ -39,6 +39,7 @@ A small storefront UI built to practise component structure, responsive behaviou
 - Wishlist hearts that show their state, and cart and wishlist counters in the header.
 - Cart: change quantities, remove products, see the total. Totals are computed in whole cents.
 - Fake checkout, labelled as fake on every step: delivery form with inline errors, a choice between an approved and a declined test card (there is no card form), and an order confirmation.
+- The browser Back and Forward buttons step through shop, cart, checkout and confirmation; the cart and the form keep what is in them.
 - Hero section with headline and two calls to action.
 
 ## Screenshots
@@ -70,7 +71,7 @@ flowchart LR
   Products -->|window resize| Pager[page size and slide state]
 ```
 
-There is no backend or API. `App` owns the current view, the cart and the wishlist; the carousel and the checkout form keep their own local state. Decisions are in [docs/decisions.md](docs/decisions.md).
+There is no backend or API. `App` owns the cart, the wishlist and the delivery details, and reads the current view from the URL hash ([ADR-007](docs/decisions.md)); the carousel keeps its own local state. Decisions are in [docs/decisions.md](docs/decisions.md).
 
 ## Key decisions: why X over Y
 
@@ -92,8 +93,8 @@ There is no backend or API. `App` owns the current view, the cart and the wishli
 
 | Metric                | Value (from real runs, 2026-12-24)                                                                    |
 | --------------------- | ----------------------------------------------------------------------------------------------------- |
-| Unit tests / coverage | 50 passing; 100% statements, branches, functions, lines (`npm run test:coverage`, 80% floor enforced) |
-| e2e                   | 7 Playwright tests on the production build, all external requests aborted (`npm run e2e`)             |
+| Unit tests / coverage | 66 passing; 100% statements, branches, functions, lines (`npm run test:coverage`, 80% floor enforced) |
+| e2e                   | 9 Playwright tests on the production build, all external requests aborted (`npm run e2e`)             |
 | Lint / format / types | `npm run lint`, `npm run format:check`, `npx tsc -b` all clean                                        |
 | Lighthouse            | mobile accessibility 100, performance about 95 (local, 2026-12-02, before the checkout was added)     |
 | CI                    | `.github/workflows/ci.yml` runs all of the above on every pull request and push to `main`.            |
@@ -134,9 +135,8 @@ npm run e2e
 ## Trade-offs and what I would do next
 
 - The cart is not saved: a reload empties it. That keeps the promise that nothing is stored.
-- Cart, checkout and confirmation have no URL of their own, so the browser Back button leaves the site instead of going back a step. A router would fix it.
 - Product cards are not links; there is no product page.
-- Next: a URL per step, a Lighthouse run that covers the checkout.
+- Next: a Lighthouse run that covers the checkout.
 - `npm audit` reports no advisories (2026-12-24). Major upgrades still open: Vite 8 with `@vitejs/plugin-react` 6, and ESLint 10.
 
 ## Pull request history

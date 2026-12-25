@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 
 beforeEach(() => {
+  window.history.replaceState(null, "", "/");
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
 });
 
@@ -106,6 +107,11 @@ describe("App", () => {
       screen.getByRole("heading", { level: 3, name: "Snapback Cap" }),
     ).toBeInTheDocument();
     expect(scrollIntoView.mock.instances[0]).toHaveAttribute("id", "products");
+    // A second search, from the shop, scrolls again without a new history entry.
+    const entries = window.history.length;
+    await user.click(screen.getByRole("button", { name: "Search" }));
+    expect(scrollIntoView).toHaveBeenCalledTimes(2);
+    expect(window.history).toHaveLength(entries);
   });
 });
 
@@ -135,6 +141,30 @@ describe("cart and fake checkout", () => {
     await user.click(screen.getByRole("button", { name: "Continue shopping" }));
     expect(
       screen.getByRole("heading", { name: "Featured Products" }),
+    ).toBeInTheDocument();
+  });
+
+  it("shows the shop when a page link is followed from the cart", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("button", { name: "Cart, 0 items" }));
+    await user.click(screen.getByRole("link", { name: "Products" }));
+    expect(
+      screen.getByRole("heading", { name: "Featured Products" }),
+    ).toBeInTheDocument();
+  });
+
+  it("opens the cart again after a page link opened in a new tab", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("button", { name: "Cart, 0 items" }));
+    // A Ctrl-click shows the shop here, but the URL of this tab stays at #cart.
+    const link = screen.getByRole("link", { name: "Products" });
+    link.addEventListener("click", (event) => event.preventDefault());
+    await user.click(link);
+    await user.click(screen.getByRole("button", { name: "Cart, 0 items" }));
+    expect(
+      screen.getByRole("heading", { name: "Your cart" }),
     ).toBeInTheDocument();
   });
 
@@ -249,5 +279,108 @@ describe("cart and fake checkout", () => {
     expect(
       screen.getByRole("heading", { name: "Your cart" }),
     ).toBeInTheDocument();
+    await user.click(
+      screen.getByRole("button", { name: "Go to the fake checkout" }),
+    );
+    expect(screen.getByLabelText("City")).toHaveValue("Exampleville");
+  });
+
+  it("goes back one step at a time with the browser and keeps the cart and the form", async () => {
+    const user = await openCheckout();
+    await user.type(screen.getByLabelText("City"), "Exampleville");
+    window.history.back();
+    expect(
+      await screen.findByRole("heading", { name: "Your cart" }),
+    ).toBeInTheDocument();
+    window.history.back();
+    expect(
+      await screen.findByRole("heading", { name: "Featured Products" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Cart, 1 item" }),
+    ).toBeInTheDocument();
+    window.history.go(2);
+    expect(await screen.findByLabelText("City")).toHaveValue("Exampleville");
+  });
+
+  it("does not go back into the checkout of a finished order", async () => {
+    const user = await openCheckout();
+    await user.click(
+      screen.getByRole("button", { name: "Fill in sample details" }),
+    );
+    await user.click(screen.getByRole("button", { name: "Place fake order" }));
+    window.history.back();
+    expect(await screen.findByText("Your cart is empty.")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["#cart", "Your cart"],
+    ["#checkout", "Your cart"],
+    ["#confirmation", "Featured Products"],
+    ["#about", "Featured Products"],
+  ])("opened at %s with an empty cart it shows %s", (hash, heading) => {
+    window.history.replaceState(null, "", hash);
+    render(<App />);
+    expect(screen.getByRole("heading", { name: heading })).toBeInTheDocument();
+  });
+
+  it("numbers the second order DEMO-0002 and starts it with an empty form", async () => {
+    const user = await openCheckout();
+    await user.click(
+      screen.getByRole("button", { name: "Fill in sample details" }),
+    );
+    await user.click(screen.getByRole("button", { name: "Place fake order" }));
+    await user.click(screen.getByRole("button", { name: "Back to the shop" }));
+    await user.click(
+      screen.getByRole("button", { name: "Add Laptop to cart" }),
+    );
+    await user.click(screen.getByRole("button", { name: "Cart, 1 item" }));
+    await user.click(
+      screen.getByRole("button", { name: "Go to the fake checkout" }),
+    );
+    expect(screen.getByLabelText("Full name")).toHaveValue("");
+    await user.click(
+      screen.getByRole("button", { name: "Fill in sample details" }),
+    );
+    await user.click(screen.getByRole("button", { name: "Place fake order" }));
+    expect(screen.getByText("DEMO-0002")).toBeInTheDocument();
+  });
+
+  it("clears a message once its cause is fixed", async () => {
+    const user = await openCheckout();
+    await user.click(screen.getByRole("button", { name: "Place fake order" }));
+    await user.type(screen.getByLabelText("Full name"), "Sam");
+    expect(screen.queryByText("Enter a name.")).toBeNull();
+    expect(screen.getByText("Enter a city.")).toBeInTheDocument();
+    await user.click(
+      screen.getByRole("button", { name: "Fill in sample details" }),
+    );
+    await user.click(
+      screen.getByRole("radio", { name: "Test card that is declined" }),
+    );
+    await user.click(screen.getByRole("button", { name: "Place fake order" }));
+    await user.click(
+      screen.getByRole("radio", { name: "Test card that is approved" }),
+    );
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("moves focus to the heading when a product is removed", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    for (const name of ["Laptop", "Smartphone"])
+      await user.click(
+        screen.getByRole("button", { name: `Add ${name} to cart` }),
+      );
+    await user.click(screen.getByRole("button", { name: "Cart, 2 items" }));
+    const heading = screen.getByRole("heading", { name: "Your cart" });
+    await user.click(
+      screen.getByRole("button", { name: "Remove Laptop from the cart" }),
+    );
+    expect(heading).toHaveFocus();
+    await user.click(
+      screen.getByRole("button", { name: "Remove one Smartphone" }),
+    );
+    expect(heading).toHaveFocus();
   });
 });

@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from "react";
 import {
-  emptyDetails,
   FIELDS,
   sampleDetails,
   validateDetails,
@@ -13,7 +12,9 @@ import ViewHeading from "./ViewHeading";
 
 interface CheckoutProps {
   lines: CartLine[];
-  onPlaceOrder: (details: Details) => void;
+  details: Details;
+  onDetailsChange: (details: Details) => void;
+  onPlaceOrder: () => void;
   onBack: () => void;
 }
 
@@ -25,8 +26,13 @@ const labels: Record<Field, string> = {
   postcode: "Postal code",
 };
 
-const Checkout = ({ lines, onPlaceOrder, onBack }: CheckoutProps) => {
-  const [details, setDetails] = useState(emptyDetails);
+const Checkout = ({
+  lines,
+  details,
+  onDetailsChange,
+  onPlaceOrder,
+  onBack,
+}: CheckoutProps) => {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [card, setCard] = useState<"approved" | "declined">("approved");
   const [declined, setDeclined] = useState(false);
@@ -38,7 +44,7 @@ const Checkout = ({ lines, onPlaceOrder, onBack }: CheckoutProps) => {
     setErrors(found);
     setDeclined(!firstInvalid && card === "declined");
     if (firstInvalid) document.getElementById(firstInvalid)?.focus();
-    else if (card === "approved") onPlaceOrder(details);
+    else if (card === "approved") onPlaceOrder();
   };
 
   return (
@@ -55,7 +61,7 @@ const Checkout = ({ lines, onPlaceOrder, onBack }: CheckoutProps) => {
             <button
               type="button"
               onClick={() => {
-                setDetails(sampleDetails);
+                onDetailsChange(sampleDetails);
                 setErrors({});
               }}
               className="text-sm font-semibold text-red-700 underline"
@@ -72,9 +78,10 @@ const Checkout = ({ lines, onPlaceOrder, onBack }: CheckoutProps) => {
                 id={field}
                 type={field === "email" ? "email" : "text"}
                 value={details[field]}
-                onChange={(e) =>
-                  setDetails({ ...details, [field]: e.target.value })
-                }
+                onChange={(e) => {
+                  onDetailsChange({ ...details, [field]: e.target.value });
+                  setErrors({ ...errors, [field]: undefined });
+                }}
                 aria-required="true"
                 aria-invalid={errors[field] ? true : undefined}
                 aria-describedby={errors[field] ? `${field}-error` : undefined}
@@ -101,7 +108,10 @@ const Checkout = ({ lines, onPlaceOrder, onBack }: CheckoutProps) => {
                   name="card"
                   value={option}
                   checked={card === option}
-                  onChange={() => setCard(option)}
+                  onChange={() => {
+                    setCard(option);
+                    setDeclined(false);
+                  }}
                 />
                 {`Test card that is ${option}`}
               </label>

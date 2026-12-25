@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import {
   cartCount,
   cartLines,
+  emptyDetails,
   type Cart as CartState,
-  type Details,
   type Order,
 } from "./checkout";
 import Cart from "./components/Cart";
@@ -15,20 +15,36 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Products from "./components/Products";
 
-type View =
-  | { name: "shop" | "cart" | "checkout" }
-  | { name: "confirmation"; order: Order };
-
 const App = () => {
-  const [view, setView] = useState<View>({ name: "shop" });
+  // The URL hash says which view is open, so the browser Back button works.
+  // Every other hash, such as #products, is a section of the shop.
+  const [hash, setHash] = useState(window.location.hash);
   const [cart, setCart] = useState<CartState>({});
+  const [details, setDetails] = useState(emptyDetails);
   const [ordersPlaced, setOrdersPlaced] = useState(0);
+  const [lastOrder, setLastOrder] = useState<Order>();
   const [query, setQuery] = useState("");
   const [wishlist, setWishlist] = useState<number[]>([]);
 
   const lines = cartLines(cart);
-  const openShop = () => setView({ name: "shop" });
-  const openCart = () => setView({ name: "cart" });
+  const order = hash === "#confirmation" ? lastOrder : undefined;
+  let viewName = "shop";
+  if (order) viewName = "confirmation";
+  else if (hash === "#checkout" && lines.length > 0) viewName = "checkout";
+  else if (hash === "#cart" || hash === "#checkout") viewName = "cart";
+
+  useEffect(() => {
+    const onHashChange = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  const open = (next: string) => {
+    if (window.location.hash !== next) window.history.pushState(null, "", next);
+    setHash(next);
+  };
+  const openShop = () => open("#home");
+  const openCart = () => open("#cart");
 
   const toggleWishlist = (id: number) =>
     setWishlist((prev) =>
@@ -37,31 +53,37 @@ const App = () => {
 
   const showProducts = () => {
     // The section must be in the page before it can be scrolled to.
-    flushSync(openShop);
+    if (viewName !== "shop") flushSync(() => open("#products"));
     document.getElementById("products")?.scrollIntoView();
   };
 
-  const placeOrder = (details: Details) => {
+  const placeOrder = () => {
     const number = `DEMO-${String(ordersPlaced + 1).padStart(4, "0")}`;
     setOrdersPlaced(ordersPlaced + 1);
-    setView({ name: "confirmation", order: { number, details, lines } });
+    setLastOrder({ number, details, lines });
+    // Replaces the checkout: going Back must not open the form of a finished order.
+    window.history.replaceState(null, "", "#confirmation");
+    setHash("#confirmation");
     setCart({});
+    setDetails(emptyDetails);
     setQuery("");
   };
 
   return (
     <>
       <Header
-        viewName={view.name}
+        viewName={viewName}
         cartCount={cartCount(cart)}
         wishlistCount={wishlist.length}
         query={query}
         onQueryChange={setQuery}
         onSearch={showProducts}
         onOpenCart={openCart}
-        onOpenShop={openShop}
+        // The link itself changes the URL; the shop must be in the page before
+        // the browser looks for the section to scroll to.
+        onOpenShop={() => setHash("")}
       />
-      {view.name === "shop" && (
+      {viewName === "shop" && (
         <main>
           <Hero />
           <Products
@@ -74,22 +96,26 @@ const App = () => {
           />
         </main>
       )}
-      {view.name === "cart" && (
+      {viewName === "cart" && (
         <Cart
           lines={lines}
           onSetQuantity={(id, quantity) =>
             setCart((prev) => ({ ...prev, [id]: quantity }))
           }
-          onCheckout={() => setView({ name: "checkout" })}
+          onCheckout={() => open("#checkout")}
           onOpenShop={openShop}
         />
       )}
-      {view.name === "checkout" && (
-        <Checkout lines={lines} onPlaceOrder={placeOrder} onBack={openCart} />
+      {viewName === "checkout" && (
+        <Checkout
+          lines={lines}
+          details={details}
+          onDetailsChange={setDetails}
+          onPlaceOrder={placeOrder}
+          onBack={openCart}
+        />
       )}
-      {view.name === "confirmation" && (
-        <Confirmation order={view.order} onOpenShop={openShop} />
-      )}
+      {order && <Confirmation order={order} onOpenShop={openShop} />}
       <Footer />
     </>
   );

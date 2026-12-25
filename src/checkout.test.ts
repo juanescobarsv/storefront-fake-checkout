@@ -17,7 +17,15 @@ describe("cart maths", () => {
     ]);
     expect(cartTotal(lines)).toBe(40996);
     expect(cartCount({ 1: 3, 2: 1, 4: 0 })).toBe(4);
-    expect(products.every((p) => Number.isInteger(priceInCents(p)))).toBe(true);
+  });
+
+  it("rounds a discounted price to the nearest cent, half cents up", () => {
+    const at = (listPriceInCents: number, discount: number) =>
+      priceInCents({ ...products[0], listPriceInCents, discount });
+    expect(at(70, 15)).toBe(60); // 59.5
+    expect(at(9999, 20)).toBe(7999); // 7999.2
+    expect(at(5999, 5)).toBe(5699); // 5699.05
+    expect(at(4999, 0)).toBe(4999);
   });
 });
 

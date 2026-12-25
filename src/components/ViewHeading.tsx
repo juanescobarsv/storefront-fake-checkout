@@ -10,6 +10,7 @@ const ViewHeading = ({ children }: { children: ReactNode }) => {
   return (
     <h1
       ref={ref}
+      id="view-heading"
       tabIndex={-1}
       className="text-3xl font-bold text-amber-950 mb-6 focus:outline-none"
     >
