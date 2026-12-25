@@ -12,7 +12,7 @@ const PORT = 4174;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 const WIDTH = 960;
 const HEIGHT = 540;
-const FRAME_MS = 700;
+const FRAME_MS = 580;
 
 execSync("npm run build", { stdio: "inherit" });
 const server = spawn(
