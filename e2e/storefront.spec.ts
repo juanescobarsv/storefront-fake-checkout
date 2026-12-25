@@ -180,3 +180,45 @@ test("a long unbroken name and city stay inside a phone screen", async ({
     await page.evaluate<number>("document.documentElement.scrollWidth"),
   ).toBe(390);
 });
+
+test("the browser Back button steps through the checkout and keeps cart and form", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Add Laptop to cart" }).click();
+  await page.getByRole("button", { name: "Cart, 1 item" }).click();
+  await page.getByRole("button", { name: "Go to the fake checkout" }).click();
+  await page.getByLabel("Full name").fill("Sam Sample");
+
+  // The page links also leave the checkout; Back returns to the form.
+  await page.getByRole("link", { name: "About", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "About this demo", exact: true }),
+  ).toBeInViewport();
+  await page.goBack();
+  await expect(page.getByLabel("Full name")).toHaveValue("Sam Sample");
+
+  await page.goBack();
+  await expect(page.getByRole("heading", { name: "Your cart" })).toBeVisible();
+  await page.goBack();
+  await expect(
+    page.getByRole("heading", { name: "Featured Products" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Cart, 1 item" }),
+  ).toBeVisible();
+});
+
+test("the phone carousel keeps moving after a search shortens it", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Previous slide" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Snapback Cap" }),
+  ).toBeVisible();
+  await page.getByLabel("Search products").fill("s");
+  await page.getByRole("button", { name: "Next slide" }).click();
+  await expect(page.getByRole("heading", { name: "Smartphone" })).toBeVisible();
+});

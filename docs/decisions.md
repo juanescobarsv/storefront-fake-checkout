@@ -23,3 +23,7 @@ Status: accepted (2026-12-02). The Actions quota for private repos was used up, 
 ## ADR-006: the checkout takes no card details
 
 Status: accepted (2026-12-24). The payment step only picks an outcome, approved or declined. Rejected: a realistic card form, because a visitor could type a real card number into a demo. The form data stays in memory, is never sent and is gone after a reload.
+
+## ADR-007: the view is in the URL hash
+
+Status: accepted (2026-12-24). `#cart`, `#checkout` and `#confirmation` open those views; any other hash is a section of the shop. The browser Back button then works, and the cart survives because the page never reloads. A finished order replaces the checkout in the history. Rejected: a router, a new dependency for four views.

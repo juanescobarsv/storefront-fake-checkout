@@ -46,14 +46,12 @@ const Products = ({
     ? products.filter((p) => p.name.toLowerCase().includes(needle))
     : products;
   const totalSlides = Math.max(1, Math.ceil(matches.length / productsPerPage));
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev === totalSlides - 1 ? 0 : prev + 1));
-  };
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev === 0 ? totalSlides - 1 : prev - 1));
-  };
-
+  // A search or a rotation can leave fewer pages than the stored one.
   const slide = Math.min(currentSlide, totalSlides - 1);
+  const nextSlide = () => setCurrentSlide((slide + 1) % totalSlides);
+  const prevSlide = () =>
+    setCurrentSlide((slide - 1 + totalSlides) % totalSlides);
+
   const visibleProducts = matches.slice(
     slide * productsPerPage,
     (slide + 1) * productsPerPage,
@@ -154,7 +152,7 @@ const Products = ({
                       </span>
                       {product.discount > 0 && (
                         <span className="text-sm text-gray-500 line-through ml-2">
-                          ${product.price.toFixed(2)}
+                          {formatCents(product.listPriceInCents)}
                         </span>
                       )}
                     </div>

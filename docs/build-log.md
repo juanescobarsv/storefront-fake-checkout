@@ -78,3 +78,12 @@ Merged #11 (docker-compose) and Dependabot #4, #6, #8, #10 after local gates; cl
 
 - In-range updates, TypeScript 5.9, Vitest 3 to 5 and jest-dom 6 to 8. `npm audit`: 7 advisories to 0.
 - Left for a separate change: Vite 8 with `@vitejs/plugin-react` 6, ESLint 10.
+
+## PR: code review fixes (2026-12-24)
+
+- On a phone, Next stopped working after a search or a rotation left fewer pages than the current one: the arrows counted from a hidden page number. They now count from the page on screen.
+- The browser Back button left the site and emptied the cart. Each step now has a URL hash (ADR-007). The delivery form keeps its text when the visitor leaves the checkout and returns.
+- An error message goes away once its field or the test card changes. Removing a product moves focus to the heading instead of dropping it.
+- Prices are whole cents, so a half cent always rounds up.
+- Tests that could not fail were replaced: rounding, filled stars, the second order number and every page of the phone carousel. Each of the four faults found by the review now fails a test.
+- Tests: 66 unit, 9 e2e. The new behaviour tests failed before the fixes.

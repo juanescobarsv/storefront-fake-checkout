@@ -1,6 +1,7 @@
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
+import { products } from "../products";
 import Products from "./Products";
 
 const originalWidth = window.innerWidth;
@@ -51,7 +52,51 @@ describe("Products", () => {
   it("renders the star rating from the product rating", () => {
     setWidth(1280);
     render(<Products />);
-    expect(screen.getByText("(4.2)")).toBeInTheDocument();
+    const row = screen.getByText("(4.2)").parentElement as HTMLElement;
+    expect(row.querySelectorAll("svg")).toHaveLength(5);
+    expect(row.querySelectorAll("svg.fill-current")).toHaveLength(4);
+  });
+
+  it("visits every page in order on a phone and wraps after the last", async () => {
+    setWidth(390);
+    const user = userEvent.setup();
+    render(<Products />);
+    const names = products.map((p) => p.name);
+    for (const name of [...names, names[0]]) {
+      expect(cards().map((card) => card.textContent)).toEqual([name]);
+      await user.click(screen.getByRole("button", { name: "Next slide" }));
+    }
+  });
+
+  it.each([
+    ["Next slide", "1"],
+    ["Previous slide", "5"],
+  ])(
+    "%s works at once when a search leaves fewer pages than the current one",
+    async (button, page) => {
+      setWidth(390);
+      const user = userEvent.setup();
+      const { rerender } = render(<Products />);
+      await user.click(dots()[7]);
+      rerender(<Products query="s" />);
+      expect(dots()).toHaveLength(6);
+      expect(dots()[5]).toHaveAttribute("aria-current", "true");
+      await user.click(screen.getByRole("button", { name: button }));
+      expect(
+        screen.getByRole("button", { name: `Go to page ${page}` }),
+      ).toHaveAttribute("aria-current", "true");
+    },
+  );
+
+  it("Next works at once after a rotation leaves fewer pages", async () => {
+    setWidth(390);
+    const user = userEvent.setup();
+    render(<Products />);
+    await user.click(dots()[7]);
+    setWidth(844);
+    expect(dots()[2]).toHaveAttribute("aria-current", "true");
+    await user.click(screen.getByRole("button", { name: "Next slide" }));
+    expect(dots()[0]).toHaveAttribute("aria-current", "true");
   });
 
   it("moves forward and wraps around with the arrow buttons", async () => {
